@@ -122,10 +122,14 @@ body.menu-open .drawer { transform: none; visibility: visible; transition: trans
 .band.night .tag { color: #9FC3E6; }
 .band .blob { position: absolute; z-index: 0; pointer-events: none; }
 .big { margin: 0; font-family: var(--serif); font-weight: 500; color: var(--ink); font-size: clamp(4.5rem, 11vw, 10.5rem); line-height: 0.92; letter-spacing: -0.03em; }
+/* home page section words (Scope, Why, System...) are 30% smaller */
+.page[data-page="home"] .band .big { font-size: clamp(3.15rem, 7.7vw, 7.35rem); }
 .tag { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; color: var(--blue); margin: 0 0 1rem; }
 .lead { font-size: 1.22rem; line-height: 1.7; color: var(--ink); margin: 0; }
 .band .prose p { color: var(--ink); }
 .band .wide { position: relative; z-index: 1; margin-top: 3rem; }
+/* short subtitle sits right under the big title, title runs across the page */
+.band-grid.stacked { grid-template-columns: 1fr; gap: 1.1rem; }
 
 /* inner page head */
 .page-head { position: relative; overflow: hidden; padding: 9rem 6vw 4.5rem; }
@@ -385,6 +389,8 @@ figure figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; 
 .video-frame { aspect-ratio: 16 / 9; background: #000; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(28, 42, 57, 0.12); }
 .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 .video-link { color: var(--muted); font-size: 0.95rem; margin: 0.9rem 0 0; }
+.demo-slot { max-width: 900px; }
+.video-ph { aspect-ratio: auto; height: 100%; border-radius: 0; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; }
 
 /* paper */
 .paper-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; align-items: start; }
@@ -495,9 +501,28 @@ section.block h2 { font-weight: 500; }
 .aim ul { list-style: none; margin: 0; padding: 0; }
 .aim li { position: relative; padding: 0.55rem 0 0.55rem 1.6rem; font-size: 1.05rem; color: var(--ink); border-bottom: 1px solid rgba(28, 42, 57, 0.18); }
 .aim li:last-child { border-bottom: 0; }
-.aim li::before { content: ""; position: absolute; left: 0; top: 1.15rem; width: 0.7rem; height: 1.5px; background: var(--ink); }
+.aim li::before { content: ""; position: absolute; left: 0.1rem; top: 1.05rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--ink); }
 @media (max-width: 900px) { .aim { grid-template-columns: 1fr; gap: 1rem; } }
 .band .pipeline .stage { background: rgba(255, 255, 255, 0.7); }
+/* system overview diagram (home page) */
+.flow { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 0.5rem 0 1rem; }
+.flow .stage { flex: 1 1 0; min-width: 150px; display: flex; flex-direction: column; justify-content: center; text-align: center;
+  background: rgba(255, 255, 255, 0.75); border: 1.5px solid var(--ink); border-radius: 14px; padding: 1.1rem 0.9rem; font-size: 0.98rem; line-height: 1.4; color: var(--ink); }
+.flow .stage b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.2rem; margin-bottom: 0.3rem; }
+.flow .link { flex: 0 0 92px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 0.4rem; }
+.flow .link span { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); text-align: center; line-height: 1.25; margin-bottom: 0.35rem; }
+.flow .link i { position: relative; display: block; width: 100%; height: 1.5px; background: var(--ink); }
+.flow .link i::after { content: ""; position: absolute; right: -1px; top: 50%; width: 9px; height: 9px; border-top: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); transform: translateY(-50%) rotate(45deg); }
+@media (max-width: 900px) {
+  .flow { flex-direction: column; align-items: stretch; overflow: visible; }
+  .flow .stage { min-width: 0; }
+  .flow .link { flex: 0 0 auto; flex-direction: row; gap: 0.8rem; padding: 0.5rem 0; }
+  .flow .link span { margin: 0; order: 2; }
+  .flow .link span br { display: none; }
+  .flow .link i { width: 1.5px; height: 34px; }
+  .flow .link i::after { right: auto; left: 50%; top: auto; bottom: -1px; transform: translateX(-50%) rotate(135deg); }
+}
+
 @media (max-width: 900px) { .aim { grid-template-columns: 1fr; gap: 1rem; } }
 
 /* ---------- references list ---------- */
@@ -511,6 +536,7 @@ section.block h2 { font-weight: 500; }
 @media (max-width: 900px) { .ref { grid-template-columns: 3rem 1fr; } }
 /* ---------- results page ---------- */
 .samples { border-top: 1.5px solid var(--ink); }
+.samples .s-row strong { font-size: clamp(1.5rem, 2.3vw, 2rem); }   /* a bit smaller than the section title */
 .cite-inline { white-space: nowrap; }
 .test-tag { margin-bottom: 0.6rem; }
 .comp-list { list-style: none; margin: 1.8rem 0 0; padding: 0; border-top: 1.5px solid var(--ink); max-width: 34rem; }
@@ -536,6 +562,9 @@ section.block h2 { font-weight: 500; }
 .comp-list i { font-style: normal; }
 .results-page section.block:last-of-type { padding-bottom: 5rem; }
 @media (max-width: 900px) { .comp-list { max-width: none; } }
+.chart-fig { margin: 0 0 1rem; max-width: 760px; }
+.chart { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0.75rem 0.75rem 0.25rem; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
 </style>
 </head>
 <body class="on-dark">
@@ -564,14 +593,14 @@ section.block h2 { font-weight: 500; }
 <div class="scrim"></div>
 <nav class="drawer" id="drawer" aria-label="Pages">
   <ul>
-    <li class="has-sub"><a href="#/home" data-page="home" style="--hl:#CFE6F8">Home</a><ul class="sub"><li><a href="#/home?s=scope">Project Scope</a></li><li><a href="#/home?s=justification">Justification</a></li><li><a href="#/home?s=description">Project Description</a></li><li><a href="#/home?s=aims">Aims</a></li><li><a href="#/home?s=video">Interim Video Update</a></li></ul></li>
+    <li><a href="#/home" data-page="home" style="--hl:#CFE6F8">Home</a></li>
     <li><a href="#/design" data-page="design" style="--hl:#CFE6F8">Design</a></li>
     <li><a href="#/results" data-page="results" style="--hl:#CFE6F8">Results</a></li>
     <li><a href="#/timeline" data-page="timeline" style="--hl:#CFE6F8">Timeline</a></li>
     <li><a href="#/team" data-page="team" style="--hl:#CFE6F8">Team</a></li>
     <li><a href="#/references" data-page="references" style="--hl:#CFE6F8">References</a></li>
   </ul>
-  <a class="pill light gh" href="https://github.com/emilyseligson/senior-capstone" target="_blank" rel="noopener">Code on GitHub &#8599;</a>
+  <a class="pill light gh" href="https://github.com/emilyseligson/senior-capstone" target="_blank" rel="noopener">GitHub &#8599;</a>
 </nav>
 
 <main>
@@ -586,7 +615,6 @@ section.block h2 { font-weight: 500; }
       <div class="band-grid">
         <h2 class="big">Scope</h2>
         <div>
-          <p class="tag">Project Scope</p>
           <p class="lead">We are building a system that sends a current through the skin and extracts the response at several frequencies. The result is an impedance spectrum and it gives information about the structure of the tissue underneath.</p>
         </div>
       </div>
@@ -595,9 +623,8 @@ section.block h2 { font-weight: 500; }
     <section class="band peach" id="justification">
       
       <div class="band-grid">
-        <h2 class="big">Why</h2>
+        <h2 class="big">Justification</h2>
         <div>
-          <p class="tag">Justification</p>
           <div class="prose">
         <p>Currently, suspicious lesions are commonly evaluated through excision biopsy, which provides tissue for histological diagnosis <a class="cite" href="#/references?r=1" aria-label="Reference 1">[1]</a>. However, these procedures are invasive and can require extensive planning and post-procedure wound care to reduce risks such as bleeding and infection <a class="cite" href="#/references?r=2" aria-label="Reference 2">[2]</a>.</p>
         <p>EIS provides a noninvasive method for quantitatively evaluating tissue electrical properties and could provide additional information when evaluating potentially abnormal lesions. This is particularly significant for melanoma because when detected early, the five-year survival rate is more than 99% <a class="cite" href="#/references?r=3" aria-label="Reference 3">[3]</a>. Also, existing systems are not commercially available and are very expensive <a class="cite" href="#/references?r=4" aria-label="Reference 4">[4]</a>.</p>
@@ -620,31 +647,26 @@ section.block h2 { font-weight: 500; }
         </div>
       </div>
       <div class="wide">
-        <div class="pipeline" role="list" aria-label="Signal path">
-          <div class="stage" role="listitem"><b>FPGA</b>Generates a digital sine wave</div>
-          <div class="arrow" aria-hidden="true">&rsaquo;</div>
-          <div class="stage" role="listitem"><b>DAC</b>Converts samples into an AC voltage</div>
-          <div class="arrow" aria-hidden="true">&rsaquo;</div>
-          <div class="stage" role="listitem"><b>Front end</b>Limits current and blocks DC</div>
-          <div class="arrow" aria-hidden="true">&rsaquo;</div>
-          <div class="stage" role="listitem"><b>Skin</b>Four electrodes inject and sense</div>
-          <div class="arrow" aria-hidden="true">&rsaquo;</div>
-          <div class="stage" role="listitem"><b>ADC</b>Converts back to digital</div>
-          <div class="arrow" aria-hidden="true">&rsaquo;</div>
-          <div class="stage" role="listitem"><b>FPGA</b>Captures the samples</div>
-          <div class="arrow" aria-hidden="true">&rsaquo;</div>
-          <div class="stage" role="listitem"><b>ARM + Jupyter</b>Computes impedance, fits the model, plots it</div>
+        <div class="flow" role="list" aria-label="System overview">
+          <div class="stage" role="listitem"><b>ARM (Python)</b>Sets frequencies</div>
+          <div class="link" aria-hidden="true"><span>AXI4 <br>Stream</span><i></i></div>
+          <div class="stage" role="listitem"><b>FPGA</b>Generates sine wave (DDS)</div>
+          <div class="link" aria-hidden="true"><span>DAC</span><i></i></div>
+          <div class="stage" role="listitem"><b>Skin Electrodes</b>Current injected, voltage measured</div>
+          <div class="link" aria-hidden="true"><span>ADC</span><i></i></div>
+          <div class="stage" role="listitem"><b>FPGA</b>Collects V and I from ADC samples</div>
+          <div class="link" aria-hidden="true"><span>AXI4 <br>Stream</span><i></i></div>
+          <div class="stage" role="listitem"><b>ARM (Python)</b>Sweeps freq., calculates impedance, plots</div>
         </div>
       </div>
     </section>
 
     <section class="band sky" id="aims">
       
-      <div class="band-grid">
+      <div class="band-grid stacked">
         <h2 class="big">Aims</h2>
         <div>
-          <p class="tag">Aims</p>
-          <p class="lead">Measurable targets for our finished system</p>
+          <p class="lead">The aim is to develop a low-cost EIS system for skin characterization.</p>
         </div>
       </div>
       <div class="wide">
@@ -655,22 +677,21 @@ section.block h2 { font-weight: 500; }
           </div>
           <div class="aim">
             <div><h3>Impedance analysis</h3><p>The ARM computes impedance, fits Cole-Cole parameters, and plots the results.</p></div>
-            <ul><li>Magnitude within 5% and phase within 3&deg; of a reference instrument, on precision resistors and an RC tissue phantom</li><li>Fitted phantom Cole-Cole parameters within 10% of the values predicted from its components</li></ul>
+            <ul><li>Magnitude within 5% and phase within 3&deg; of the values expected from the mock skin load&rsquo;s components</li><li>Mock skin load Cole-Cole parameters within 10% of expected values</li></ul>
           </div>
           <div class="aim">
-            <div><h3>Skin measurements</h3><p>The full system measures skin across the sweep and compares the result to published data.</p></div>
-            <ul><li>Repeated measurements at the same site agree within a 10% coefficient of variation</li><li>The spectrum shows the frequency dependence reported in the literature</li><li>A full sweep and display update take at most 60 seconds</li></ul>
+            <div><h3>Skin measurements</h3><p>Skin measurements are evaluated for repeatability and speed.</p></div>
+            <ul><li>Repeated measurements achieve a coefficient of variation below 10%</li><li>Full sweep and display completed within 30 seconds</li></ul>
           </div>
         </div>
       </div>
     </section>
 
     <section class="band peach" id="video">
-      <div class="band-grid">
-        <h2 class="big">Update</h2>
+      <div class="band-grid stacked">
+        <h2 class="big">Interim Video Update</h2>
         <div>
-          <p class="tag">Interim Video Update</p>
-          <p class="lead">Where our project stood at the midpoint</p>
+          <p class="lead">Where our project stood at week 8</p>
         </div>
       </div>
       <div class="wide">
@@ -690,6 +711,24 @@ section.block h2 { font-weight: 500; }
           <figcaption><b>Demo</b> &middot; <a href="https://drive.google.com/file/d/1-Ab6vnzBT8ohUhOKshS1TeRsffRf0fDj/view?usp=share_link" target="_blank" rel="noopener">Open in Google Drive &#8599;</a></figcaption>
         </figure>
       </div>
+      </div>
+    </section>
+
+    <section class="band cream" id="demo">
+      <div class="band-grid stacked">
+        <h2 class="big">Final Demo</h2>
+        <div>
+          <p class="lead">Running a full frequency sweep from 1 to 100 kHz</p>
+        </div>
+      </div>
+      <div class="wide">
+        <figure class="demo-slot">
+          <div class="video-frame">
+            <!-- To add the final demo: replace the placeholder div below with
+                 <iframe src="https://drive.google.com/file/d/YOUR_FILE_ID/preview" title="Final demo video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe> -->
+            <div class="placeholder video-ph">Final demo video coming soon</div>
+          </div>
+        </figure>
       </div>
     </section>
   </article>
@@ -868,6 +907,18 @@ section.block h2 { font-weight: 500; }
       </div>
     </section>
 
+
+    <section class="block">
+      <h2>Results at a glance</h2>
+      <div class="safety">
+        <div class="s-row"><strong>&le; 3%</strong><p>On the mock skin circuit, every fitted Cole&ndash;Cole parameter was within 3% of the value expected from its parts. |Z| was within 2.8% and phase within 2.0&deg; (goals: 10%, 5%, and 3&deg;).</p></div>
+        <div class="s-row"><strong>&minus;93%</strong><p>Bruising lowered the banana&rsquo;s R<sub>0</sub> by 93% and raised f<sub>c</sub> about 29&times;, consistent with damaged cell membranes.</p></div>
+        <div class="s-row"><strong>2.2%</strong><p>Repeatability: |Z| varied by at most 2.2% (coefficient of variation) across 5 sweeps for every sample (goal: under 10%).</p></div>
+        <div class="s-row"><strong>0.21%</strong><p>Largest frequency error: 99.79 kHz measured at the 100 kHz setpoint (goal: within 1%).</p></div>
+        <div class="s-row"><strong>&lt; 30 s</strong><p>A full 20-frequency sweep from 1 to 100 kHz, plus the plots, finishes in under 30 seconds.</p></div>
+      </div>
+    </section>
+
     <section class="block split">
       <div>
         <h2>Why bananas instead of skin</h2>
@@ -889,9 +940,9 @@ section.block h2 { font-weight: 500; }
         <p class="side-lead">A resistor in series with a resistor and capacitor in parallel. This is a common simple model of skin: the series resistor stands for the deeper tissue and the parallel pair for the outer skin layer <a class="cite" href="#/references?r=5" aria-label="Reference 5">[5]</a>.</p>
         <!-- Fill in your part values (numbers only). The expected values below are calculated from these. -->
         <ul class="comp-list">
-          <li><span>R<sub>s</sub> &middot; series</span><b><i data-comp="rs">&mdash;</i> &Omega;</b></li>
-          <li><span>R<sub>p</sub> &middot; parallel</span><b><i data-comp="rp">&mdash;</i> &Omega;</b></li>
-          <li><span>C &middot; parallel</span><b><i data-comp="c">&mdash;</i> nF</b></li>
+          <li><span>R<sub>s</sub> &middot; series</span><b><i data-comp="rs">100</i> &Omega;</b></li>
+          <li><span>R<sub>p</sub> &middot; parallel</span><b><i data-comp="rp">1,000</i> &Omega;</b></li>
+          <li><span>C &middot; parallel</span><b><i data-comp="c">100</i> nF</b></li>
         </ul>
       </div>
       <div class="fig-stack">
@@ -900,39 +951,54 @@ section.block h2 { font-weight: 500; }
       </div>
     </section>
     <section class="block">
+      <figure class="plain-fig chart-fig"><div class="chart" id="chart-mock" role="img" aria-label="Mock skin circuit: measured impedance points closely follow the expected Cole-Cole semicircle"></div>
+        <figcaption>Mock skin circuit: measured impedance (mean of 5 sweeps) follows the expected Cole&ndash;Cole curve.</figcaption></figure>
       <h3 class="sub-h">Expected vs. measured</h3>
       <!-- Replace &mdash; in the Measured column with your numbers. Expected and Error fill in automatically. -->
       <div class="table-wrap">
         <table class="data" id="mock-table">
           <thead><tr><th>Value</th><th>Expected</th><th>Measured</th><th>Error</th></tr></thead>
           <tbody>
-                <tr data-exp="r0" data-kind="pct"><td>R<sub>0</sub> (&Omega;)<small>Low-frequency resistance</small></td><td class="exp">&mdash;</td><td class="meas">&mdash;</td><td class="err calc">&mdash;</td></tr>
-                <tr data-exp="rinf" data-kind="pct"><td>R<sub>&infin;</sub> (&Omega;)<small>High-frequency resistance</small></td><td class="exp">&mdash;</td><td class="meas">&mdash;</td><td class="err calc">&mdash;</td></tr>
-                <tr data-exp="fc" data-kind="pct"><td>f<sub>c</sub> (kHz)<small>Characteristic frequency</small></td><td class="exp">&mdash;</td><td class="meas">&mdash;</td><td class="err calc">&mdash;</td></tr>
-                <tr data-exp="alpha" data-kind="pct"><td>&alpha;<small>Spread (1 for a plain resistor and capacitor)</small></td><td class="exp">&mdash;</td><td class="meas">&mdash;</td><td class="err calc">&mdash;</td></tr>
-                <tr data-exp="z1k" data-kind="pct"><td>|Z| at 1 kHz (&Omega;)<small>Impedance magnitude</small></td><td class="exp">&mdash;</td><td class="meas">&mdash;</td><td class="err calc">&mdash;</td></tr>
-                <tr data-exp="z100k" data-kind="pct"><td>|Z| at 100 kHz (&Omega;)<small>Impedance magnitude</small></td><td class="exp">&mdash;</td><td class="meas">&mdash;</td><td class="err calc">&mdash;</td></tr>
+                <tr data-exp="r0" data-kind="pct"><td>R<sub>0</sub> (&Omega;)<small>Low-frequency resistance</small></td><td class="exp">&mdash;</td><td class="meas">1,094</td><td class="err calc">&mdash;</td></tr>
+                <tr data-exp="rinf" data-kind="pct"><td>R<sub>&infin;</sub> (&Omega;)<small>High-frequency resistance</small></td><td class="exp">&mdash;</td><td class="meas">101.8</td><td class="err calc">&mdash;</td></tr>
+                <tr data-exp="fc" data-kind="pct"><td>f<sub>c</sub> (kHz)<small>Characteristic frequency</small></td><td class="exp">&mdash;</td><td class="meas">1.64</td><td class="err calc">&mdash;</td></tr>
+                <tr data-exp="alpha" data-kind="pct"><td>&alpha;<small>Spread (1 for a plain resistor and capacitor)</small></td><td class="exp">&mdash;</td><td class="meas">1</td><td class="err calc">&mdash;</td></tr>
+                <tr data-exp="z1k" data-kind="pct"><td>|Z| at 1 kHz (&Omega;)<small>Impedance magnitude</small></td><td class="exp">&mdash;</td><td class="meas">938.8</td><td class="err calc">&mdash;</td></tr>
+                <tr data-exp="z100k" data-kind="pct"><td>|Z| at 100 kHz (&Omega;)<small>Impedance magnitude</small></td><td class="exp">&mdash;</td><td class="meas">102.0</td><td class="err calc">&mdash;</td></tr>
           </tbody>
         </table>
       </div>
       <div class="acc after-table">
           <div class="acc-row">
             <button class="acc-head" aria-expanded="false">
-              <span><span class="acc-name">Measurements at every frequency</span><span class="acc-tag">Mock skin circuit &middot; full sweep</span></span>
+              <span><span class="acc-name">Measurements at every frequency</span><span class="acc-tag">Mock skin circuit &middot; full sweep &middot; mean of 5 sweeps</span></span>
               <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
             </button>
             <div class="acc-body"><div>
-              <!-- Fill in the Measured columns. Add a row per frequency if you like (copy a row and change data-f, in Hz). -->
+              <!-- Measured values: mean of 5 sweeps (poster Fig. 1). Expected values and errors are computed from the part values. -->
               <div class="table-wrap"><table class="data sweep" id="mock-sweep">
                 <thead><tr><th>Frequency</th><th>Expected |Z| (&Omega;)</th><th>Measured |Z| (&Omega;)</th><th>Error</th><th>Expected phase</th><th>Measured phase</th><th>Phase error</th></tr></thead>
                 <tbody>
-                  <tr data-f="1000"><td>1 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">&mdash;</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">&mdash;</td><td class="err-ph calc">&mdash;</td></tr>
-                  <tr data-f="2000"><td>2 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">&mdash;</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">&mdash;</td><td class="err-ph calc">&mdash;</td></tr>
-                  <tr data-f="5000"><td>5 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">&mdash;</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">&mdash;</td><td class="err-ph calc">&mdash;</td></tr>
-                  <tr data-f="10000"><td>10 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">&mdash;</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">&mdash;</td><td class="err-ph calc">&mdash;</td></tr>
-                  <tr data-f="20000"><td>20 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">&mdash;</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">&mdash;</td><td class="err-ph calc">&mdash;</td></tr>
-                  <tr data-f="50000"><td>50 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">&mdash;</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">&mdash;</td><td class="err-ph calc">&mdash;</td></tr>
-                  <tr data-f="100000"><td>100 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">&mdash;</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">&mdash;</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="1000"><td>1 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">938.8</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−28.2°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="1274"><td>1.27 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">868.4</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−33.7°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="1624"><td>1.62 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">782.6</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−39.4°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="2069"><td>2.07 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">685.9</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−44.8°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="2637"><td>2.64 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">585.8</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−49.5°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="3360"><td>3.36 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">490.1</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−53.1°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="4281"><td>4.28 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">404.3</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−55.2°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="5456"><td>5.46 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">331.2</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−55.9°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="6952"><td>6.95 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">271.5</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−55.1°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="8859"><td>8.86 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">224.0</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−52.7°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="11288"><td>11.29 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">187.8</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−49.0°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="14384"><td>14.38 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">160.7</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−44.2°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="18330"><td>18.33 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">141.0</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−38.7°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="23357"><td>23.36 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">127.3</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−32.9°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="29764"><td>29.76 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">117.9</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−27.2°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="37927"><td>37.93 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">111.7</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−21.9°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="48329"><td>48.33 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">107.5</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−17.3°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="61585"><td>61.58 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">104.8</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−13.3°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="78476"><td>78.48 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">103.1</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−9.9°</td><td class="err-ph calc">&mdash;</td></tr>
+                  <tr data-f="100000"><td>100 kHz</td><td class="exp-mag">&mdash;</td><td class="meas-mag">102.0</td><td class="err-mag calc">&mdash;</td><td class="exp-ph">&mdash;</td><td class="meas-ph">−7.0°</td><td class="err-ph calc">&mdash;</td></tr>
                 </tbody>
               </table></div>
             </div></div>
@@ -955,42 +1021,94 @@ section.block h2 { font-weight: 500; }
         <figure class="plain-fig"><img src="images/banana-healthy-dashboard.png" alt="Dashboard after a sweep of the healthy banana" data-ph="Add: dashboard screenshot, healthy banana" loading="lazy" onerror="ph(this)"><figcaption>Dashboard: healthy banana.</figcaption></figure>
         <figure class="plain-fig"><img src="images/banana-bruised-dashboard.png" alt="Dashboard after a sweep of the bruised banana" data-ph="Add: dashboard screenshot, bruised banana" loading="lazy" onerror="ph(this)"><figcaption>Dashboard: bruised banana.</figcaption></figure>
       </div>
+      <figure class="plain-fig chart-fig"><div class="chart" id="chart-banana" role="img" aria-label="Impedance magnitude versus frequency for healthy and bruised banana; the bruised banana is far lower at low frequencies"></div>
+        <figcaption>Healthy vs. bruised banana: |Z| across the sweep (the spread over 5 sweeps is smaller than the markers).</figcaption></figure>
       <h3 class="sub-h">Healthy vs. bruised</h3>
-      <!-- Replace &mdash; in the Healthy and Bruised columns. Difference fills in automatically. -->
+      <!-- Cole–Cole values: mean of 5 sweeps (poster table). |Z| values from the sweep (poster Fig. 2). Difference is computed automatically. -->
       <div class="table-wrap">
         <table class="data" id="banana-table">
           <thead><tr><th>Value</th><th>Expected change</th><th>Healthy</th><th>Bruised</th><th>Difference</th></tr></thead>
           <tbody>
-                <tr><td>R<sub>0</sub> (&Omega;)<small>Low-frequency resistance</small></td><td class="hint">Lower</td><td class="h">&mdash;</td><td class="b">&mdash;</td><td class="diff calc">&mdash;</td></tr>
-                <tr><td>R<sub>&infin;</sub> (&Omega;)<small>High-frequency resistance</small></td><td class="hint">Lower</td><td class="h">&mdash;</td><td class="b">&mdash;</td><td class="diff calc">&mdash;</td></tr>
-                <tr><td>f<sub>c</sub> (kHz)<small>Characteristic frequency</small></td><td class="hint">Higher</td><td class="h">&mdash;</td><td class="b">&mdash;</td><td class="diff calc">&mdash;</td></tr>
-                <tr><td>&alpha;<small>Spread</small></td><td class="hint">&mdash;</td><td class="h">&mdash;</td><td class="b">&mdash;</td><td class="diff calc">&mdash;</td></tr>
-                <tr><td>|Z| at 1 kHz (&Omega;)<small>Impedance magnitude</small></td><td class="hint">Lower</td><td class="h">&mdash;</td><td class="b">&mdash;</td><td class="diff calc">&mdash;</td></tr>
-                <tr><td>|Z| at 100 kHz (&Omega;)<small>Impedance magnitude</small></td><td class="hint">Smaller change</td><td class="h">&mdash;</td><td class="b">&mdash;</td><td class="diff calc">&mdash;</td></tr>
+                <tr><td>R<sub>0</sub> (&Omega;)<small>Low-frequency resistance</small></td><td class="hint">Lower</td><td class="h">6,854</td><td class="b">455</td><td class="diff calc">&mdash;</td></tr>
+                <tr><td>R<sub>&infin;</sub> (&Omega;)<small>High-frequency resistance</small></td><td class="hint">Lower</td><td class="h">61</td><td class="b">121</td><td class="diff calc">&mdash;</td></tr>
+                <tr><td>f<sub>c</sub> (kHz)<small>Characteristic frequency</small></td><td class="hint">Higher</td><td class="h">0.93</td><td class="b">26.9</td><td class="diff calc">&mdash;</td></tr>
+                <tr><td>&alpha;<small>Spread</small></td><td class="hint">&mdash;</td><td class="h">0.63</td><td class="b">0.77</td><td class="diff calc">&mdash;</td></tr>
+                <tr><td>|Z| at 1 kHz (&Omega;)<small>Impedance magnitude</small></td><td class="hint">Lower</td><td class="h">3,945</td><td class="b">440.2</td><td class="diff calc">&mdash;</td></tr>
+                <tr><td>|Z| at 100 kHz (&Omega;)<small>Impedance magnitude</small></td><td class="hint">Smaller change</td><td class="h">351.1</td><td class="b">193.8</td><td class="diff calc">&mdash;</td></tr>
           </tbody>
         </table>
       </div>
       <div class="acc after-table">
           <div class="acc-row">
             <button class="acc-head" aria-expanded="false">
-              <span><span class="acc-name">Measurements at every frequency</span><span class="acc-tag">Both bananas &middot; full sweep</span></span>
+              <span><span class="acc-name">Measurements at every frequency</span><span class="acc-tag">Both bananas &middot; full sweep &middot; mean of 5 sweeps</span></span>
               <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
             </button>
             <div class="acc-body"><div>
               <div class="table-wrap"><table class="data sweep">
                 <thead><tr><th>Frequency</th><th>Healthy |Z| (&Omega;)</th><th>Healthy phase</th><th>Bruised |Z| (&Omega;)</th><th>Bruised phase</th></tr></thead>
                 <tbody>
-                  <tr><td>1 kHz</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-                  <tr><td>2 kHz</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-                  <tr><td>5 kHz</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-                  <tr><td>10 kHz</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-                  <tr><td>20 kHz</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-                  <tr><td>50 kHz</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-                  <tr><td>100 kHz</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                  <tr><td>1 kHz</td><td>3,945</td><td>−27.6°</td><td>440.2</td><td>−2.0°</td></tr>
+                  <tr><td>1.27 kHz</td><td>3,624</td><td>−30.8°</td><td>440.1</td><td>−2.4°</td></tr>
+                  <tr><td>1.62 kHz</td><td>3,287</td><td>−33.7°</td><td>439.9</td><td>−3.1°</td></tr>
+                  <tr><td>2.07 kHz</td><td>2,955</td><td>−36.2°</td><td>439.3</td><td>−4.0°</td></tr>
+                  <tr><td>2.64 kHz</td><td>2,637</td><td>−38.2°</td><td>437.4</td><td>−5.2°</td></tr>
+                  <tr><td>3.36 kHz</td><td>2,344</td><td>−39.8°</td><td>433.7</td><td>−6.6°</td></tr>
+                  <tr><td>4.28 kHz</td><td>2,080</td><td>−41.0°</td><td>427.6</td><td>−8.3°</td></tr>
+                  <tr><td>5.46 kHz</td><td>1,845</td><td>−42.0°</td><td>418.5</td><td>−10.1°</td></tr>
+                  <tr><td>6.95 kHz</td><td>1,638</td><td>−42.8°</td><td>406.5</td><td>−12.1°</td></tr>
+                  <tr><td>8.86 kHz</td><td>1,454</td><td>−43.5°</td><td>391.9</td><td>−13.9°</td></tr>
+                  <tr><td>11.29 kHz</td><td>1,291</td><td>−44.3°</td><td>375.2</td><td>−15.7°</td></tr>
+                  <tr><td>14.38 kHz</td><td>1,144</td><td>−45.1°</td><td>357.1</td><td>−17.3°</td></tr>
+                  <tr><td>18.33 kHz</td><td>1,010</td><td>−46.0°</td><td>338.1</td><td>−18.8°</td></tr>
+                  <tr><td>23.36 kHz</td><td>887.1</td><td>−46.9°</td><td>318.8</td><td>−20.2°</td></tr>
+                  <tr><td>29.76 kHz</td><td>774.7</td><td>−47.7°</td><td>299.4</td><td>−21.4°</td></tr>
+                  <tr><td>37.93 kHz</td><td>671.7</td><td>−48.4°</td><td>279.8</td><td>−22.5°</td></tr>
+                  <tr><td>48.33 kHz</td><td>577.9</td><td>−48.8°</td><td>260.1</td><td>−23.5°</td></tr>
+                  <tr><td>61.58 kHz</td><td>492.6</td><td>−48.8°</td><td>239.6</td><td>−24.4°</td></tr>
+                  <tr><td>78.48 kHz</td><td>415.1</td><td>−48.4°</td><td>218.3</td><td>−25.1°</td></tr>
+                  <tr><td>100 kHz</td><td>351.1</td><td>−45.0°</td><td>193.8</td><td>−25.1°</td></tr>
                 </tbody>
               </table></div>
             </div></div>
           </div>
+      </div>
+    </section>
+
+    <section class="block split">
+      <div>
+        <h2>Conclusions</h2>
+        <p class="side-lead">The prototype measures accurately, repeatably, and fast enough to use, and it can tell damaged tissue from healthy tissue.</p>
+      </div>
+      <div class="aims">
+        <div class="aim">
+          <div><h3>It works</h3><p>On the mock skin circuit, every fitted Cole&ndash;Cole parameter landed within 3% of the value expected from its parts.</p></div>
+          <ul><li>R<sub>0</sub>: 1,094 &Omega; vs. 1,100 &Omega; expected</li><li>R<sub>&infin;</sub>: 101.8 &Omega; vs. 100 &Omega; expected</li><li>f<sub>c</sub>: 1.64 kHz vs. 1.59 kHz expected</li></ul>
+        </div>
+        <div class="aim">
+          <div><h3>It detects damage</h3><p>Bruising changed the banana&rsquo;s impedance in the way broken cell membranes would.</p></div>
+          <ul><li>R<sub>0</sub> dropped 93%, from 6,854 &Omega; to 455 &Omega;</li><li>f<sub>c</sub> rose about 29&times;, from 0.93 kHz to 26.9 kHz</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block split">
+      <div>
+        <h2>Future work</h2>
+      </div>
+      <div class="aims">
+        <div class="aim">
+          <div><h3>Hardware</h3></div>
+          <ul><li>A faster DAC and ADC to measure above 100 kHz, where skin still responds</li><li>A custom PCB that runs fully on battery</li><li>I/Q demodulation on the FPGA for faster sweeps</li><li>A constant current source so the current stays fixed for any skin</li></ul>
+        </div>
+        <div class="aim">
+          <div><h3>Validation</h3></div>
+          <ul><li>Test more volunteers to check repeatability</li><li>Study the effects of electrode placement, pressure, and skin hydration</li></ul>
+        </div>
+        <div class="aim">
+          <div><h3>Next steps</h3></div>
+          <ul><li>Collect measurements on healthy vs. lesioned skin</li><li>Build a classification model to tell healthy skin from unhealthy skin</li></ul>
+        </div>
       </div>
     </section>
 
@@ -1073,7 +1191,7 @@ section.block h2 { font-weight: 500; }
     <header class="page-head band peach">
       
       <h1 class="big">Timeline</h1>
-      <p class="intro">Our GitHub project roadmap</p>
+      <p class="intro">Our GitHub project roadmap, from proposal to final report</p>
     </header>
     <section class="block">
       <div class="tl-summary">
@@ -1083,7 +1201,6 @@ section.block h2 { font-weight: 500; }
           <p class="tl-legend">
             <span><i class="lg done"></i>Closed</span>
             <span><i class="lg open"></i>Open</span>
-            <span><i class="lg today"></i>Today</span>
           </p>
         </div>
       </div>
@@ -1218,7 +1335,7 @@ section.block h2 { font-weight: 500; }
 <footer>
   <div class="foot-info">
     <div class="foot-lead">
-      <a class="arrow-pill" href="https://github.com/emilyseligson/senior-capstone" target="_blank" rel="noopener"><span>Code on GitHub</span><span class="circ" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
+      <a class="arrow-pill" href="https://github.com/emilyseligson/senior-capstone" target="_blank" rel="noopener"><span>GitHub</span><span class="circ" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a>
     </div>
     <div class="foot-col">
       <h3>Contact</h3>
@@ -1486,7 +1603,7 @@ section.block h2 { font-weight: 500; }
       }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
     : null;
   function revealIn(page) {
-    const els = page.querySelectorAll('.aims, .samples, .data, .split, .photo-pair, .safety, .band-grid, .wide, .spectrum, section.block h2, .prose, .refs-list, .facts, .pipeline, .rail-item, .playground, .specs, .two-col, .trio, .fig-grid, .note, .person, .refs, .page-head .intro');
+    const els = page.querySelectorAll('.aims, .samples, .data, .split, .photo-pair, .safety, .band-grid, .wide, .spectrum, section.block h2, .prose, .refs-list, .facts, .pipeline, .flow, .rail-item, .playground, .specs, .two-col, .trio, .fig-grid, .note, .person, .refs, .page-head .intro');
     if (!io) { els.forEach(el => el.classList.add('in')); return; }
     els.forEach(el => { if (!el.classList.contains('in')) { if (!el.classList.contains('spectrum')) el.classList.add('reveal'); io.observe(el); } });
   }
@@ -1539,26 +1656,27 @@ section.block h2 { font-weight: 500; }
         ['Pseudocode for the FPGA', 18, [10, 1], null, 1],
         ['Program the FPGA and ADC to extract the signal', 14, [10, 8], null, 1],
         ['Program the FPGA to send out waves', 15, [11, 1], null, 1],
-        ['Program the ARM to do the math on the inputs', 17, [11, 2], 'ongoing', 0],
-        ['Refine the Jupyter dashboard (sweep plots, Cole–Cole fit, calibration)', null, [11, 9], [11, 20], 0]]],
+        ['Program the ARM to do the math on the inputs', 17, [11, 2], [11, 13], 1],
+        ['Refine the Jupyter dashboard (sweep plots, Cole–Cole fit, calibration)', null, [11, 9], [11, 20], 1]]],
       ['Website & video update', [
         ['Draft project website', null, [10, 5], [10, 16], 1],
         ['Recorded video update (week 8)', null, [10, 12], [10, 16], 1],
         ['Peer review of website and video', null, [10, 19], [10, 23], 1]]],
       ['Testing & validation', [
-        ['Frequency sweep and display the impedance spectrum', null, [11, 16], [11, 25], 0],
-        ['Validate on precision resistors and the RC phantom', null, [11, 16], [11, 25], 0],
-        ['Integrate the full system and test on skin', null, [11, 18], [11, 27], 0],
-        ['Compare to published skin impedance data', null, [11, 23], [11, 30], 0]]],
+        ['Frequency sweep and display the impedance spectrum', null, [11, 16], [11, 25], 1],
+        ['Validate on the mock skin load', null, [11, 16], [11, 25], 1],
+        ['Integrate the full system and test on healthy and bruised banana', null, [11, 18], [11, 27], 1],
+        ['Compare results to published tissue impedance data', null, [11, 23], [11, 30], 1]]],
       ['Final deliverables', [
-        ['Poster draft (progress report 14)', 24, [11, 11], [11, 30], 0],
-        ['Demo day', null, [12, 4], null, 0],
-        ['Final webpage', 25, [11, 11], [12, 11], 0],
-        ['Final report', 28, [11, 11], [12, 11], 0]]]
+        ['Poster draft (progress report 14)', 24, [11, 11], [11, 30], 1],
+        ['Final poster submitted for printing', null, [12, 1], null, 1],
+        ['Poster and demo day', null, [12, 4], null, 1],
+        ['Final webpage', 25, [11, 11], [12, 11], 1],
+        ['Final written report', 28, [11, 11], [12, 11], 1]]]
     ];
     // progress reports: each bar runs the week leading up to its Friday due date
     const reports = [[5, 8, [9, 19], [9, 25], 1], [6, 9, [9, 26], [10, 2], 1], [7, 10, [10, 3], [10, 9], 1], [8, 11, [10, 10], [10, 16], 1],
-      [9, 19, [10, 17], [10, 23], 1], [10, 20, [10, 24], [10, 30], 1], [11, 21, [10, 31], [11, 6], 1], [12, 22, [11, 7], [11, 13], 1], [13, 23, [11, 14], [11, 20], 0]];
+      [9, 19, [10, 17], [10, 23], 1], [10, 20, [10, 24], [10, 30], 1], [11, 21, [10, 31], [11, 6], 1], [12, 22, [11, 7], [11, 13], 1], [13, 23, [11, 14], [11, 20], 1]];
 
     let html = '<div class="rm-axis-label">Task</div><div class="rm-axis">';
     [['September', 9, 14], ['October', 10, 1], ['November', 11, 1], ['December', 12, 1]].forEach(([n, m, d]) =>
@@ -1588,7 +1706,7 @@ section.block h2 { font-weight: 500; }
     reports.forEach(([k, n, s, e, done]) => html += bar(`Progress report ${k}`, n, s, e, done, 'rm-seg', k));
     html += '</div>';
     const now = new Date(), ti = (now - START) / 864e5;
-    if (ti >= 0 && ti <= DAYS) html += `<span class="rm-today" style="left:calc(300px + (100% - 300px) * ${(ti / DAYS).toFixed(4)})"></span>`;
+    if (false) html += `<span class="rm-today" style="left:calc(300px + (100% - 300px) * ${(ti / DAYS).toFixed(4)})"></span>`;
     root.innerHTML = html;
 
     document.getElementById('tl-done').textContent = closed;
@@ -1609,7 +1727,7 @@ section.block h2 { font-weight: 500; }
   /* ---------- results: expected values, errors and differences ----------
      Type plain numbers into the HTML (e.g. 1520 or 1,520). Cells showing a dash are skipped. */
   (() => {
-    const num = el => el ? parseFloat(el.textContent.replace(/[^0-9.eE+-]/g, '')) : NaN;
+    const num = el => el ? parseFloat(el.textContent.replace(/\u2212/g, '-').replace(/[^0-9.eE+-]/g, '')) : NaN;
     const show = v => Number.isFinite(v) ? Number(v.toPrecision(4)).toLocaleString('en-US') : '—';
     const pct = (v, signed) => Number.isFinite(v) ? (signed && v > 0 ? '+' : '') + v.toFixed(1).replace('-', '−') + '%' : '—';
     const deg = v => Number.isFinite(v) ? (v > 0 ? '+' : '') + v.toFixed(1).replace('-', '−') + '°' : '—';
@@ -1639,6 +1757,47 @@ section.block h2 { font-weight: 500; }
       const h = num(tr.querySelector('.h')), b = num(tr.querySelector('.b'));
       tr.querySelector('.diff').textContent = pct((b - h) / Math.abs(h) * 100, true);
     });
+  })();
+
+  /* ---------- results charts (data from the poster figures, mean of 5 sweeps) ---------- */
+  (() => {
+    const F = [1000.0, 1274.3, 1623.8, 2069.1, 2636.7, 3359.8, 4281.3, 5455.6, 6951.9, 8858.7, 11288.4, 14384.5, 18329.8, 23357.2, 29763.5, 37926.9, 48329.3, 61584.8, 78476.0, 100000.0];
+    const MOCK = [[827.5, 443.4], [722.1, 482.3], [604.5, 497.1], [486.4, 483.6], [380.5, 445.4], [294.6, 391.7], [230.8, 332.0], [185.8, 274.2], [155.5, 222.5], [135.8, 178.2], [123.3, 141.7], [115.2, 112.0], [110.1, 88.1], [106.9, 69.1], [104.9, 53.8], [103.6, 41.7], [102.7, 31.9], [102.0, 24.1], [101.6, 17.7], [101.2, 12.4]];          // [Re Z, -Im Z] in ohms
+    const HEALTHY = [3945.02, 3623.85, 3287.32, 2954.6, 2637.22, 2344.03, 2079.71, 1845.08, 1637.71, 1454.06, 1290.87, 1143.55, 1009.65, 887.14, 774.69, 671.71, 577.89, 492.56, 415.11, 351.12], BRUISED = [440.17, 440.08, 439.91, 439.27, 437.38, 433.74, 427.56, 418.51, 406.54, 391.92, 375.24, 357.1, 338.1, 318.8, 299.38, 279.82, 260.06, 239.59, 218.28, 193.82];   // |Z| in ohms at each F
+    const NS = 'http://www.w3.org/2000/svg';
+    function chart(id, o) {
+      const el = document.getElementById(id); if (!el) return;
+      const W = 720, H = 420, L = 78, R = 22, T = 20, B = 62, pw = W - L - R, ph = H - T - B;
+      const tx = o.xlog ? v => L + (Math.log10(v) - Math.log10(o.x[0])) / (Math.log10(o.x[1]) - Math.log10(o.x[0])) * pw : v => L + (v - o.x[0]) / (o.x[1] - o.x[0]) * pw;
+      const ty = o.ylog ? v => T + ph - (Math.log10(v) - Math.log10(o.y[0])) / (Math.log10(o.y[1]) - Math.log10(o.y[0])) * ph : v => T + ph - (v - o.y[0]) / (o.y[1] - o.y[0]) * ph;
+      let g = '';
+      o.xt.forEach(v => g += `<line x1="${tx(v)}" x2="${tx(v)}" y1="${T}" y2="${T + ph}" stroke="#E3E8EE"/><text x="${tx(v)}" y="${T + ph + 22}" text-anchor="middle">${v.toLocaleString('en-US')}</text>`);
+      o.yt.forEach(v => g += `<line x1="${L}" x2="${L + pw}" y1="${ty(v)}" y2="${ty(v)}" stroke="#E3E8EE"/><text x="${L - 10}" y="${ty(v) + 4}" text-anchor="end">${v.toLocaleString('en-US')}</text>`);
+      g += `<line x1="${L}" x2="${L}" y1="${T}" y2="${T + ph}" stroke="#9AA5B1" stroke-width="1.5"/><line x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}" stroke="#9AA5B1" stroke-width="1.5"/>`;
+      g += `<text x="${L + pw / 2}" y="${H - 12}" text-anchor="middle" class="lab">${o.xl}</text>`;
+      g += `<text transform="translate(18 ${T + ph / 2}) rotate(-90)" text-anchor="middle" class="lab">${o.yl}</text>`;
+      o.series.forEach(sr => {
+        if (sr.line) g += `<path d="${sr.pts.map((p, i) => (i ? 'L' : 'M') + tx(p[0]).toFixed(1) + ' ' + ty(p[1]).toFixed(1)).join('')}" fill="none" stroke="${sr.color}" stroke-width="${sr.dash ? 2.5 : 2.2}" ${sr.dash ? 'stroke-dasharray="9 7"' : ''}/>`;
+        if (sr.dots) sr.pts.forEach(p => g += `<circle cx="${tx(p[0]).toFixed(1)}" cy="${ty(p[1]).toFixed(1)}" r="5.5" fill="${sr.color}" stroke="#fff" stroke-width="1.5"/>`);
+      });
+      let ly = T + 14; const lx = o.legendX === 'left' ? L + 18 : L + pw - 150;
+      o.series.forEach(sr => {
+        g += sr.dots ? `<circle cx="${lx + 10}" cy="${ly - 4}" r="5.5" fill="${sr.color}"/>` : `<line x1="${lx}" x2="${lx + 22}" y1="${ly - 4}" y2="${ly - 4}" stroke="${sr.color}" stroke-width="2.5" ${sr.dash ? 'stroke-dasharray="7 5"' : ''}/>`;
+        g += `<text x="${lx + 32}" y="${ly}" class="leg">${sr.label}</text>`; ly += 24;
+      });
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" font-family="IBM Plex Mono, Menlo, monospace" font-size="13" fill="#6B7785"><style>.lab{font-family:'DM Sans',sans-serif;font-size:15px;fill:#1C2A39}.leg{font-family:'DM Sans',sans-serif;font-size:14px;fill:#1C2A39}</style>${g}</svg>`;
+    }
+    // expected curve for the mock circuit: 100 ohm + (1 k ohm || 100 nF)
+    const exp = [];
+    for (let i = 0; i <= 120; i++) { const f = 10 ** (2.5 + i * 3 / 120), w = 2 * Math.PI * f, a = w * 1000 * 100e-9, dd = 1 + a * a;
+      exp.push([100 + 1000 / dd, 1000 * a / dd]); }
+    chart('chart-mock', { x: [50, 1150], y: [0, 560], xt: [100, 300, 500, 700, 900, 1100], yt: [0, 100, 200, 300, 400, 500],
+      xl: 'Real part of Z (Ω)', yl: '−Imaginary part of Z (Ω)', legendX: 'right',
+      series: [{ pts: exp, line: 1, dash: 1, color: '#6B7785', label: 'Expected' }, { pts: MOCK, dots: 1, color: '#2F5D8A', label: 'Measured' }] });
+    chart('chart-banana', { xlog: 1, ylog: 1, x: [0.9, 110], y: [170, 4800], xt: [1, 2, 5, 10, 20, 50, 100], yt: [200, 500, 1000, 2000, 4000],
+      xl: 'Frequency (kHz)', yl: '|Z| (Ω)', legendX: 'right',
+      series: [{ pts: F.map((f, i) => [f / 1000, HEALTHY[i]]), line: 1, dots: 1, color: '#2F5D8A', label: 'Healthy' },
+               { pts: F.map((f, i) => [f / 1000, BRUISED[i]]), line: 1, dots: 1, color: '#C2410C', label: 'Bruised' }] });
   })();
 
   route();
