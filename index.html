@@ -1668,7 +1668,7 @@ section.block h2 { font-weight: 500; }
         ['Integrate the full system and test on healthy and bruised banana', null, [11, 18], [11, 27], 1],
         ['Compare results to published tissue impedance data', null, [11, 23], [11, 30], 1]]],
       ['Final deliverables', [
-        ['Poster draft (progress report 14)', 24, [11, 11], [11, 30], 1],
+        ['Poster draft', null, [11, 11], [11, 30], 1],
         ['Final poster submitted for printing', null, [12, 1], null, 1],
         ['Poster and demo day', null, [12, 4], null, 1],
         ['Final webpage', 25, [11, 11], [12, 11], 1],
@@ -1676,7 +1676,7 @@ section.block h2 { font-weight: 500; }
     ];
     // progress reports: each bar runs the week leading up to its Friday due date
     const reports = [[5, 8, [9, 19], [9, 25], 1], [6, 9, [9, 26], [10, 2], 1], [7, 10, [10, 3], [10, 9], 1], [8, 11, [10, 10], [10, 16], 1],
-      [9, 19, [10, 17], [10, 23], 1], [10, 20, [10, 24], [10, 30], 1], [11, 21, [10, 31], [11, 6], 1], [12, 22, [11, 7], [11, 13], 1], [13, 23, [11, 14], [11, 20], 1]];
+      [9, 19, [10, 17], [10, 23], 1], [10, 20, [10, 24], [10, 30], 1], [11, 21, [10, 31], [11, 6], 1], [12, 22, [11, 7], [11, 13], 1], [13, 23, [11, 14], [11, 20], 1], [14, 24, [11, 21], [11, 30], 1]];
 
     let html = '<div class="rm-axis-label">Task</div><div class="rm-axis">';
     [['September', 9, 14], ['October', 10, 1], ['November', 11, 1], ['December', 12, 1]].forEach(([n, m, d]) =>
@@ -1702,8 +1702,8 @@ section.block h2 { font-weight: 500; }
     });
     const rc = reports.filter(r => r[4]).length; total += reports.length; closed += rc;
     html += `<div class="rm-group"><h3>Weekly progress reports</h3><span>${rc} / ${reports.length} closed</span></div>`;
-    html += `<div class="rm-label"><span class="st ${rc === reports.length ? 'done' : ''}"></span>Progress reports 5–13</div><div class="rm-track">${grid()}`;
-    reports.forEach(([k, n, s, e, done]) => html += bar(`Progress report ${k}`, n, s, e, done, 'rm-seg', k));
+    html += `<div class="rm-label"><span class="st ${rc === reports.length ? 'done' : ''}"></span>Progress reports 5–14</div><div class="rm-track">${grid()}`;
+    reports.forEach(([k, n, s, e, done]) => html += bar(`Progress report ${k}${k === 14 ? ' (poster draft)' : ''}`, n, s, e, done, 'rm-seg', k));
     html += '</div>';
     const now = new Date(), ti = (now - START) / 864e5;
     if (false) html += `<span class="rm-today" style="left:calc(300px + (100% - 300px) * ${(ti / DAYS).toFixed(4)})"></span>`;
