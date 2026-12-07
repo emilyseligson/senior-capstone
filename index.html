@@ -1633,13 +1633,14 @@ section.block h2 { font-weight: 500; }
   (() => {
     const root = document.getElementById('roadmap');
     if (!root) return;
-    const START = new Date(2026, 8, 14), DAYS = 91;            // Sep 14 - Dec 13, 2026
+    const START = new Date(2026, 7, 28), DAYS = 107;           // Aug 28 - Dec 13, 2026
     const idx = (m, d) => Math.round((new Date(2026, m - 1, d) - START) / 864e5);
     const pct = i => (i / DAYS * 100).toFixed(3) + '%';
     const fmt = (m, d) => new Date(2026, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     // [title, issue, start [m,d], end [m,d] | null (one day) | 'ongoing', closed?]
     const groups = [
       ['Proposal & planning', [
+        ['Project kickoff', null, [8, 28], null, 1],
         ['Formal proposal', 4, [9, 14], [9, 20], 1],
         ['Order parts', 5, [9, 14], [9, 23], 1],
         ['Research what needs to be ordered', 1, [9, 20], null, 1],
@@ -1679,9 +1680,9 @@ section.block h2 { font-weight: 500; }
       [9, 19, [10, 17], [10, 23], 1], [10, 20, [10, 24], [10, 30], 1], [11, 21, [10, 31], [11, 6], 1], [12, 22, [11, 7], [11, 13], 1], [13, 23, [11, 14], [11, 20], 1], [14, 24, [11, 21], [11, 30], 1]];
 
     let html = '<div class="rm-axis-label">Task</div><div class="rm-axis">';
-    [['September', 9, 14], ['October', 10, 1], ['November', 11, 1], ['December', 12, 1]].forEach(([n, m, d]) =>
+    [['September', 9, 1], ['October', 10, 1], ['November', 11, 1], ['December', 12, 1]].forEach(([n, m, d]) =>
       html += `<span class="rm-month" style="left:calc(${pct(idx(m, d))} + 6px)">${n}</span>`);
-    for (let i = 0; i < DAYS; i += 7) { const dt = new Date(START.getTime() + i * 864e5); html += `<span class="rm-week" style="left:${pct(i + 0.5)}">${dt.getDate()}</span>`; }
+    for (let i = 0; i < DAYS; i += 7) { const dt = new Date(START.getTime() + i * 864e5); html += i === 0 ? `<span class="rm-week" style="left:6px;transform:none">Aug ${dt.getDate()}</span>` : `<span class="rm-week" style="left:${pct(i + 0.5)}">${dt.getDate()}</span>`; }
     html += '</div>';
     const grid = () => { let g = ''; for (let i = 0; i < DAYS; i += 7) g += `<span class="rm-grid" style="left:${pct(i)}"></span>`; return g; };
     const bar = (t, n, s, e, done, extra = '', inner = '') => {
