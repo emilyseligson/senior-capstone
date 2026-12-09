@@ -1640,7 +1640,7 @@ section.block h2 { font-weight: 500; }
     // [title, issue, start [m,d], end [m,d] | null (one day) | 'ongoing', closed?]
     const groups = [
       ['Proposal & planning', [
-        ['Project kickoff', null, [8, 28], null, 1],
+        ['Project start', null, [8, 28], null, 1],
         ['Formal proposal', 4, [9, 14], [9, 20], 1],
         ['Order parts', 5, [9, 14], [9, 23], 1],
         ['Research what needs to be ordered', 1, [9, 20], null, 1],
@@ -1676,7 +1676,8 @@ section.block h2 { font-weight: 500; }
         ['Final written report', 28, [11, 11], [12, 11], 1]]]
     ];
     // progress reports: each bar runs the week leading up to its Friday due date
-    const reports = [[5, 8, [9, 19], [9, 25], 1], [6, 9, [9, 26], [10, 2], 1], [7, 10, [10, 3], [10, 9], 1], [8, 11, [10, 10], [10, 16], 1],
+    const reports = [[1, null, [8, 28], [8, 28], 1], [2, null, [8, 29], [9, 4], 1], [3, null, [9, 5], [9, 11], 1], [4, null, [9, 12], [9, 18], 1],
+      [5, 8, [9, 19], [9, 25], 1], [6, 9, [9, 26], [10, 2], 1], [7, 10, [10, 3], [10, 9], 1], [8, 11, [10, 10], [10, 16], 1],
       [9, 19, [10, 17], [10, 23], 1], [10, 20, [10, 24], [10, 30], 1], [11, 21, [10, 31], [11, 6], 1], [12, 22, [11, 7], [11, 13], 1], [13, 23, [11, 14], [11, 20], 1], [14, 24, [11, 21], [11, 30], 1]];
 
     let html = '<div class="rm-axis-label">Task</div><div class="rm-axis">';
@@ -1690,7 +1691,7 @@ section.block h2 { font-weight: 500; }
       if (e === null) return `<span class="rm-bar ${done ? '' : 'open'}" style="left:${pct(a)};width:max(34px, ${pct(1)})" data-tip="${t}" data-when="${fmt(...s)}" data-st="${done}"></span>`;
       const b = e === 'ongoing' ? DAYS : idx(...e) + 1;
       const when = e === 'ongoing' ? `${fmt(...s)} onward` : `${fmt(...s)} – ${fmt(...e)}`;
-      return `<span class="rm-bar ${done ? '' : 'open'} ${e === 'ongoing' ? 'ongoing' : ''} ${extra}" style="left:${pct(a)};width:max(34px, ${pct(b - a)})" data-tip="${t}" data-when="${when}" data-st="${done}">${inner}</span>`;
+      return `<span class="rm-bar ${done ? '' : 'open'} ${e === 'ongoing' ? 'ongoing' : ''} ${extra}" style="left:${pct(a)};width:${extra.includes('rm-seg') ? pct(b - a) : `max(34px, ${pct(b - a)})`}" data-tip="${t}" data-when="${when}" data-st="${done}">${inner}</span>`;
     };
     let total = 0, closed = 0;
     groups.forEach(([name, items]) => {
@@ -1703,8 +1704,8 @@ section.block h2 { font-weight: 500; }
     });
     const rc = reports.filter(r => r[4]).length; total += reports.length; closed += rc;
     html += `<div class="rm-group"><h3>Weekly progress reports</h3><span>${rc} / ${reports.length} closed</span></div>`;
-    html += `<div class="rm-label"><span class="st ${rc === reports.length ? 'done' : ''}"></span>Progress reports 5–14</div><div class="rm-track">${grid()}`;
-    reports.forEach(([k, n, s, e, done]) => html += bar(`Progress report ${k}${k === 14 ? ' (poster draft)' : ''}`, n, s, e, done, 'rm-seg', k));
+    html += `<div class="rm-label"><span class="st ${rc === reports.length ? 'done' : ''}"></span>Progress reports 1–14</div><div class="rm-track">${grid()}`;
+    reports.forEach(([k, n, s, e, done]) => html += bar(`Progress report ${k}${k === 4 ? ' (written proposal draft)' : k === 14 ? ' (poster draft)' : ''}`, n, s, e, done, 'rm-seg', k));
     html += '</div>';
     const now = new Date(), ti = (now - START) / 864e5;
     if (false) html += `<span class="rm-today" style="left:calc(300px + (100% - 300px) * ${(ti / DAYS).toFixed(4)})"></span>`;
