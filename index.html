@@ -806,15 +806,12 @@ section.block h2 { font-weight: 500; }
     <section class="block">
       <div class="photo-pair">
         <figure class="plain-fig"><img class="no-crop" src="images/pynq-board.jpg" alt="PYNQ-Z2 board with the Pmod DA2 and Pmod AD1 plugged in" data-ph="Add: pynq-board.jpg" loading="lazy" onerror="ph(this)"><figcaption>The PYNQ-Z2 with the Pmod DA2 (DAC) and Pmod AD1 (ADC).</figcaption></figure>
-        <figure class="plain-fig"><img src="images/breadboard.jpg" alt="Breadboarded analog front end with three amplifier chips, powered by a 9 V battery" data-ph="Add: breadboard.jpg" loading="lazy" onerror="ph(this)"><figcaption>The breadboarded analog front end.</figcaption></figure>
+        <figure class="plain-fig"><img src="images/breadboard.png" alt="Breadboarded analog front end connected to the mock skin load, powered by 9 V batteries" data-ph="Add: breadboard.png" loading="lazy" onerror="ph(this)"><figcaption>The breadboarded analog front end with the mock skin load.</figcaption></figure>
       </div>
     </section>
 
     <section class="block">
-      <div class="photo-pair">
-        <figure class="plain-fig"><img src="images/g2_mock_skin_load_test.jpg" alt="PYNQ-Z2, breadboard front end and batteries measuring the mock skin load" loading="lazy" onerror="ph(this)"><figcaption>Mock skin setup: the system measuring the resistor-capacitor circuit that stands in for skin.</figcaption></figure>
-        <figure class="plain-fig"><img src="images/setup-banana.jpg" alt="Full system with four electrodes on a banana" data-ph="Add: setup-banana.jpg" loading="lazy" onerror="ph(this)"><figcaption>Banana setup: the full system with four electrodes on a whole banana.</figcaption></figure>
-      </div>
+      <figure class="plain-fig" style="max-width: 760px; margin: 0 auto;"><img src="images/setup.png" alt="Full system with four electrodes on a banana" data-ph="Add: setup.png" loading="lazy" onerror="ph(this)"><figcaption>Banana setup: the full system with four electrodes on a whole banana.</figcaption></figure>
     </section>
 
     <section class="block split">
@@ -997,12 +994,11 @@ section.block h2 { font-weight: 500; }
       <div class="prose">
         <p>Similarly to skin, banana tissue is made of cells whose membranes separate conductive fluid inside and outside the cell. This structure is what makes tissue impedance change with frequency, and it&rsquo;s what the Cole&ndash;Cole model describes <a class="cite" href="#/references?r=8" aria-label="Reference 8">[8]</a>.</p>
         <p>As tissue damage increases, bananas tend to exhibit a decrease in impedance and an increase in phase angle <a class="cite" href="#/references?r=9" aria-label="Reference 9">[9]</a>. In skin, changes from disease also change its impedance, which is how impedance measurements can help tell melanoma apart from benign moles <a class="cite" href="#/references?r=10" aria-label="Reference 10">[10]</a>.</p>
-        <figure class="plain-fig"><img src="images/setup.png" alt="Four electrodes on a banana connected to the breadboard front end and PYNQ-Z2 board" data-ph="Add: images/setup.png" loading="lazy" onerror="ph(this)"><figcaption>The measurement setup on the banana.</figcaption></figure>
       </div>
     </section>
     <section class="block">
       <div class="fig-grid">
-        <figure class="plain-fig"><img src="images/banana-cole-cole-compare.png" alt="Healthy and bruised banana Cole-Cole curves on the same axes" data-ph="Add: healthy and bruised Cole-Cole curves on one plot" loading="lazy" onerror="ph(this)"><figcaption>Cole&ndash;Cole curves: the bruised banana&rsquo;s arc is much smaller.</figcaption></figure>
+        <figure class="plain-fig"><img src="images/banana_colecole.png" alt="Healthy and bruised banana Cole-Cole curves on the same axes" data-ph="Add: banana_colecole.png" loading="lazy" onerror="ph(this)"><figcaption>Cole&ndash;Cole curves: the bruised banana&rsquo;s arc is much smaller.</figcaption></figure>
         <figure class="plain-fig chart-fig"><div class="chart" id="chart-banana" role="img" aria-label="Impedance magnitude versus frequency for healthy and bruised banana; the bruised banana is far lower at low frequencies"></div>
           <figcaption>|Z| across the sweep (the spread over 5 sweeps is smaller than the markers).</figcaption></figure>
       </div>
