@@ -28,7 +28,7 @@
   --serif: "Playfair Display", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --sans: "DM Sans", system-ui, sans-serif;
-  --gutter: 10vw;
+  --gutter: clamp(1.5rem, 10vw, 10rem);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -114,11 +114,26 @@ body.menu-open .drawer { transform: none; visibility: visible; transition: trans
 /* ---------- big-word bands ---------- */
 .band { position: relative; overflow: hidden; padding: 7rem var(--gutter) 7.5rem; }
 .band-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 4rem; align-items: start; position: relative; z-index: 1; }
-.band.sky { background: var(--sky); } .band.peach { background: var(--peach); }
-.band.lav { background: var(--lav); } .band.mint { background: var(--mint); }
-.band.butter { background: var(--butter); } .band.rose { background: var(--rose); }
-.band.cream { background: var(--cream); }
-.band.night { background: var(--night); color: #D6DEE7; }
+/* Each band starts in its own color (--from) and fades into the next band's color (--to).
+   --to defaults to --from, so a band with nothing after it stays solid. */
+.band { --from: var(--cream); --to: var(--from);
+  --fade: 5rem;   /* height of the blend at the bottom of each section */
+  background: linear-gradient(180deg, var(--from) calc(100% - var(--fade)), var(--to) 100%); }
+.band.sky { --from: var(--sky); } .band.peach { --from: var(--peach); }
+.band.lav { --from: var(--lav); } .band.mint { --from: var(--mint); }
+.band.butter { --from: var(--butter); } .band.rose { --from: var(--rose); }
+.band.cream { --from: var(--cream); }
+.band.night { --from: var(--night); color: #D6DEE7; }
+/* look at the band right after this one and fade into its color */
+.band:has(+ .band.sky)    { --to: var(--sky); }
+.band:has(+ .band.peach)  { --to: var(--peach); }
+.band:has(+ .band.cream)  { --to: var(--cream); }
+.band:has(+ .band.lav)    { --to: var(--lav); }
+.band:has(+ .band.mint)   { --to: var(--mint); }
+.band:has(+ .band.butter) { --to: var(--butter); }
+.band:has(+ .band.rose)   { --to: var(--rose); }
+/* inner page headers (Design, Results, ...) fade into the cream page below */
+.page-head.band { --to: var(--cream); }
 .band.night .big { color: var(--cream); }
 .band.night .tag { color: #9FC3E6; }
 .band .blob { position: absolute; z-index: 0; pointer-events: none; }
@@ -620,7 +635,7 @@ section.block h2 { font-weight: 500; }
       <div class="band-grid">
         <h2 class="big">Scope</h2>
         <div>
-          <p class="lead">We built a system that sends a small current through tissue and measures its response over a frequency sweep. The result is an impedance spectrum, which gives information about the structure of the tissue.</p>
+          <p class="lead">We built a system that sends a small current through tissue and measures its response for a frequency sweep. The result is an impedance spectrum, which gives information about the structure of the tissue.</p>
         </div>
       </div>
     </section>
