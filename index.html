@@ -663,7 +663,7 @@ section.block h2 { font-weight: 500; }
         <div>
           <div class="prose">
         <p>Our system uses the FPGA on a PYNQ-Z2 board to generate sine waves at 20 or more frequencies between 1 kHz and 100 kHz. A 12-bit DAC turns each wave into a small AC signal, and a front-end circuit limits the current before it reaches the test subject. Four electrodes are placed on the test subject: the outer two inject the current and the inner two measure the resulting voltage.</p>
-        <p>The response is digitized and captured by the FPGA. The ARM processor on the same chip fits each signal to a sine and cosine to find how large it is and how far it is shifted in time, turns those numbers into a complex impedance at each frequency, and fits the Cole-Cole tissue model. The resulting spectrum and four fitted parameters are plotted in a Jupyter notebook on the board after every sweep.</p>
+        <p>The response is digitized and captured by the FPGA. The ARM processor on the same board fits each signal to a sine and cosine to find how large it is and how far it is shifted in time, turns those numbers into a complex impedance at each frequency, and fits the Cole-Cole tissue model. The resulting spectrum and four fitted parameters are plotted in a Jupyter notebook on the board after every sweep.</p>
       </div>
         </div>
       </div>
@@ -694,7 +694,7 @@ section.block h2 { font-weight: 500; }
         <div class="aims">
           <div class="aim">
             <div><h3>Signal generation</h3><p>The FPGA sends sine waves to the test sample and receives the response from the electrodes.</p></div>
-            <ul><li>At least 20 frequencies from 1 kHz to 100 kHz</li><li>Each within 1% of its setpoint</li></ul>
+            <ul><li>At least 20 frequencies from 1 kHz to 100 kHz</li><li>Each frequency within 1% of its desired value</li></ul>
           </div>
           <div class="aim">
             <div><h3>Impedance analysis</h3><p>The ARM computes impedance, fits Cole-Cole parameters, and plots the results.</p></div>
@@ -863,12 +863,12 @@ section.block h2 { font-weight: 500; }
               <circle cx="120" cy="440" r="8" fill="#CFE6F8"/><text x="136" y="444" stroke="none">Outer pair: carries current</text>
               <circle cx="380" cy="440" r="8" fill="#FBFAF6"/><text x="396" y="444" stroke="none">Inner pair: senses voltage</text>
             </g>
-          </svg></div><figcaption>The inner pair just measures voltage, so the contact resistance of the current electrodes doesn&rsquo;t end up in the reading</figcaption></figure>
+          </svg></div><figcaption>The inner pair just measures voltage drop, so the contact resistance of the current electrodes doesn&rsquo;t end up in the reading</figcaption></figure>
     </section>
 
     <section class="block split">
       <div>
-        <h2>Software</h2>
+        <h2>Software and FPGA </h2>
         <p class="side-lead">The FPGA generates the sine wave and captures the response. The ARM computes the impedance and plots the results.</p>
       </div>
       <div class="acc">
@@ -904,6 +904,9 @@ section.block h2 { font-weight: 500; }
         <div class="s-row"><strong>Testing</strong><p>We tested on a mock skin circuit and on bananas.</p></div>
       </div>
     </section>
+    <section class="block">
+  <figure class="plain-fig" style="max-width: 900px; margin: 0 auto;"><img src="fpga_block_diagram.png" alt="Block diagram of the FPGA design" data-ph="Add: images/fpga_block_diagram.png" loading="lazy" onerror="ph(this)"><figcaption>FPGA block diagram</figcaption></figure>
+</section>
   </article>
 
   <article class="page results-page" data-page="results" data-title="Results">
