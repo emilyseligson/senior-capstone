@@ -38,7 +38,6 @@ img { max-width: 100%; display: block; }
 a { color: var(--blue); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-/* ---------- corner logo ---------- */
 .logo {
   position: fixed; top: 16px; left: 16px; z-index: 40;
   display: grid; place-items: center; width: 104px; height: 76px;
@@ -58,7 +57,6 @@ body.on-dark .logo .line * { stroke: var(--cream); }
 @keyframes led { 50% { fill: #7A1424; } }
 @keyframes pin { 50% { fill: #5A4712; } }
 
-/* ---------- menu tile ---------- */
 .menu {
   position: fixed; top: 16px; right: 16px; z-index: 40; width: 68px; height: 68px;
   background: var(--cream); border: 1.5px solid var(--ink); border-radius: 22px; cursor: pointer;
@@ -68,7 +66,6 @@ body.on-dark .logo .line * { stroke: var(--cream); }
 .menu svg { width: 36px; height: 26px; overflow: visible; }
 .menu path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 
-/* ---------- menu panel ---------- */
 .scrim { position: fixed; inset: 0; background: rgba(19, 37, 58, 0.4); z-index: 30; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .drawer {
   position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 92vw); z-index: 35;
@@ -97,12 +94,10 @@ body.menu-open .drawer { transform: none; visibility: visible; transition: trans
 .drawer ul.sub li a:hover { background: var(--sky); color: var(--ink); }
 .drawer .gh { display: inline-block; margin-top: 2rem; }
 
-/* ---------- pages ---------- */
 .page { display: none; }
 .page.current { display: block; animation: pagein 0.45s ease; }
 @keyframes pagein { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---------- home: full-screen signal hero ---------- */
 .hero { position: relative; height: 100vh; min-height: 600px; background: var(--night); overflow: hidden; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(19,37,58,0) 45%, rgba(19,37,58,0.7) 100%); }
@@ -112,12 +107,9 @@ body.menu-open .drawer { transform: none; visibility: visible; transition: trans
   font-size: clamp(2.4rem, 5.4vw, 5.4rem); line-height: 1.04; pointer-events: none;
 }
 
-/* ---------- big-word bands ---------- */
 .band { position: relative; overflow: hidden; padding: 7rem var(--gutter) 7.5rem; }
 .band-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 4rem; align-items: start; position: relative; z-index: 1; }
-/* Each band starts in its own color (--from) and fades into the next band's color (--to).
-   --to defaults to --from, so a band with nothing after it stays solid. */
-/* band colors: the pastels toned down toward cream so neighbouring sections contrast less */
+
 :root {
   --b-sky: color-mix(in srgb, var(--sky) 100%, var(--cream));
   --b-peach: color-mix(in srgb, var(--peach) 100%, var(--cream));
@@ -127,14 +119,14 @@ body.menu-open .drawer { transform: none; visibility: visible; transition: trans
   --b-rose: color-mix(in srgb, var(--rose) 100%, var(--cream));
 }
 .band { --from: var(--cream); --to: var(--from);
-  --fade: 2.5rem;   /* height of the blend at the bottom of each section */
+  --fade: 2.5rem;
   background: linear-gradient(180deg, var(--from) calc(100% - var(--fade)), var(--to) 100%); }
 .band.sky { --from: var(--b-sky); } .band.peach { --from: var(--b-peach); }
 .band.lav { --from: var(--b-lav); } .band.mint { --from: var(--b-mint); }
 .band.butter { --from: var(--b-butter); } .band.rose { --from: var(--b-rose); }
 .band.cream { --from: var(--cream); }
 .band.night { --from: var(--night); color: #D6DEE7; }
-/* look at the band right after this one and fade into its color */
+
 .band:has(+ .band.sky)    { --to: var(--b-sky); }
 .band:has(+ .band.peach)  { --to: var(--b-peach); }
 .band:has(+ .band.cream)  { --to: var(--cream); }
@@ -142,32 +134,30 @@ body.menu-open .drawer { transform: none; visibility: visible; transition: trans
 .band:has(+ .band.mint)   { --to: var(--b-mint); }
 .band:has(+ .band.butter) { --to: var(--b-butter); }
 .band:has(+ .band.rose)   { --to: var(--b-rose); }
-/* inner page headers (Design, Results, ...) fade into the cream page below */
+
 .page-head.band { --to: var(--cream); }
 .band.night .big { color: var(--cream); }
 .band.night .tag { color: #9FC3E6; }
 .band .blob { position: absolute; z-index: 0; pointer-events: none; }
 .big { margin: 0; font-family: var(--serif); font-weight: 500; color: var(--ink); font-size: clamp(4.5rem, 11vw, 10.5rem); line-height: 0.92; letter-spacing: -0.03em; }
-/* home page section words (Scope, Why, System...) are 30% smaller */
+
 .page[data-page="home"] .band .big { font-size: clamp(3.15rem, 7.7vw, 7.35rem); }
 .tag { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; color: var(--blue); margin: 0 0 1rem; }
 .lead { font-size: 1.22rem; line-height: 1.7; color: var(--ink); margin: 0; }
 .band .prose p { color: var(--ink); }
 .band .wide { position: relative; z-index: 1; margin-top: 3rem; }
-/* short subtitle sits right under the big title, title runs across the page */
+
 .band-grid.stacked { grid-template-columns: 1fr; gap: 1.1rem; }
 #justification .band-grid { grid-template-columns: 1fr; gap: 2.2rem; justify-items: center; }
 #justification .band-grid h2.big { text-align: center; }
 #justification .band-grid > div { width: 100%; max-width: 900px; }
 #justification .prose { max-width: none; }
 
-/* inner page head */
 .page-head { position: relative; overflow: hidden; padding: 9rem var(--gutter) 4.5rem; }
 .page-head .big { font-size: clamp(3.8rem, 9vw, 8.5rem); }
 .page-head p.intro { max-width: 46ch; margin: 1.5rem 0 0; font-size: 1.2rem; color: var(--ink); position: relative; z-index: 1; }
 .page-head .big { position: relative; z-index: 1; }
 
-/* pills */
 .pill {
   display: inline-block; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem;
   color: var(--cream); background: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px;
@@ -177,7 +167,6 @@ body.menu-open .drawer { transform: none; visibility: visible; transition: trans
 .pill.light { background: var(--cream); color: var(--ink); border-color: var(--cream); }
 .pill.light:hover { background: transparent; color: var(--cream); }
 
-/* ---------- footer tiles ---------- */
 footer { background: var(--night); color: var(--cream); margin-top: 0; }
 .foot-info { display: grid; grid-template-columns: 1.5fr 1fr 1.1fr; gap: 3rem; padding: 6rem var(--gutter) 5rem; }
 .foot-big { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1.2; margin: 0 0 2rem; color: var(--cream); max-width: 17ch; }
@@ -196,7 +185,7 @@ footer { background: var(--night); color: var(--cream); margin-top: 0; }
 .foot-col a { color: #D6DEE7; }
 .foot-col a:hover { color: var(--sky); }
 .tiles { display: grid; grid-template-columns: 1fr 1.2fr 1fr; }
-.tiles.r1 { grid-template-columns: 1fr 1.15fr 1.35fr; }   /* widths roughly follow word length */
+.tiles.r1 { grid-template-columns: 1fr 1.15fr 1.35fr; }
 .tiles.r2 { grid-template-columns: 1.2fr 1fr 1.4fr; }
 .tile {
   display: grid; place-items: center; height: 190px; text-decoration: none; color: var(--cream); text-align: center;
@@ -221,7 +210,6 @@ footer { background: var(--night); color: var(--cream); margin-top: 0; }
 .to-top:hover { background: var(--sky); }
 @media (max-width: 900px) { .foot-info { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.4rem 3rem; } }
 
-/* ---------- team page (accordion list) ---------- */
 .team-wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--gutter); padding: 9rem var(--gutter) 7rem; align-items: start; }
 .team-intro { position: sticky; top: 6.5rem; }
 .tag-strong { font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.95rem; color: var(--ink); margin: 0 0 1.5rem; }
@@ -260,7 +248,6 @@ footer { background: var(--night); color: var(--cream); margin-top: 0; }
   .plus { width: 64px; height: 64px; } .plus::before, .plus::after { width: 26px; }
 }
 
-/* ---------- timeline roadmap ---------- */
 .tl-summary { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center; margin-bottom: 2.5rem; }
 .tl-stat strong { font-family: var(--serif); font-weight: 500; font-size: clamp(3.5rem, 7vw, 6rem); line-height: 1; color: var(--ink); margin-right: 0.6rem; }
 .tl-stat span { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; color: var(--ink); }
@@ -316,14 +303,12 @@ footer { background: var(--night); color: var(--cream); margin-top: 0; }
 .rail-item.now::before { background: var(--sky); box-shadow: 0 0 0 6px rgba(207, 230, 248, 0.9); }
 @media (max-width: 900px) { .tl-summary { grid-template-columns: 1fr; gap: 1rem; } }
 
-/* ---------- two videos side by side ---------- */
 .video-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .video-pair figure { margin: 0; }
 .video-pair figcaption { margin-top: 0.8rem; font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.04em; color: var(--ink); }
 .video-pair figcaption a { color: var(--ink); }
 @media (max-width: 900px) { .video-pair { grid-template-columns: 1fr; } }
 
-/* sections */
 section.block { max-width: none; margin: 0; padding: 4.5rem var(--gutter) 1rem; }
 section.block h2 { font-family: var(--serif); color: var(--ink); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin: 0 0 1.5rem; line-height: 1.2; }
 section.block h3 { font-family: var(--serif); color: var(--ink); font-size: 1.3rem; margin: 0 0 0.5rem; }
@@ -336,7 +321,6 @@ section.block h3 { font-family: var(--serif); color: var(--ink); font-size: 1.3r
 .fact strong { display: block; font-family: var(--serif); color: var(--ink); font-size: 1.9rem; line-height: 1.2; }
 .fact span { color: var(--muted); font-size: 0.95rem; }
 
-/* home: explore cards */
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .trio .panel p { margin: 0; font-size: 0.98rem; }
@@ -351,7 +335,6 @@ section.block h3 { font-family: var(--serif); color: var(--ink); font-size: 1.3r
 .card p { margin: 0; font-size: 0.97rem; }
 .card .go { display: inline-block; margin-top: 0.8rem; color: var(--blue); font-weight: 500; font-size: 0.95rem; }
 
-/* pipeline + rail */
 .pipeline { display: flex; align-items: stretch; gap: 0.5rem; overflow-x: auto; padding: 0.5rem 0 1rem; }
 .stage { flex: 1 0 150px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; text-align: center; font-size: 0.95rem; }
 .stage b { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 0.2rem; }
@@ -365,7 +348,6 @@ section.block h3 { font-family: var(--serif); color: var(--ink); font-size: 1.3r
 .rail-item p { margin: 0.25rem 0 0; max-width: 90ch; }
 .rail-item.done::before { background: var(--blue); }
 
-/* playground */
 .playground { margin-top: 3rem; }
 .playground h3 { margin-bottom: 0.25rem; }
 .playground .sub { color: var(--muted); margin: 0 0 1.5rem; font-size: 0.98rem; }
@@ -378,7 +360,6 @@ section.block h3 { font-family: var(--serif); color: var(--ink); font-size: 1.3r
 .pg-dot { cursor: pointer; transition: r 0.15s; }
 .pg-dot:hover { r: 7; }
 
-/* tables */
 .specs { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
 .specs th, .specs td { text-align: left; padding: 1rem 1.25rem; border-bottom: 1px solid #DCE4EC; vertical-align: top; }
 .specs th { font-family: var(--serif); color: var(--ink); font-size: 1.05rem; width: 32%; font-weight: 700; }
@@ -390,7 +371,6 @@ section.block h3 { font-family: var(--serif); color: var(--ink); font-size: 1.3r
 .pill.met { background: #DDF1E4; color: #1F6B3A; }
 .pill.partial { background: #FCEBD7; color: #9A5A12; }
 
-/* figures */
 .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
 .fig-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 .fig-grid.three { grid-template-columns: repeat(3, 1fr); }
@@ -410,19 +390,16 @@ figure figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; 
 .note { background: var(--soft); border-radius: 16px; padding: 1.75rem 2.25rem; margin-top: 2rem; border-left: 4px solid var(--blue); }
 .note p { margin: 0; max-width: 95ch; }
 
-/* team */
 .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .person .role { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.75rem; }
 .person p { margin: 0 0 0.75rem; font-size: 0.98rem; }
 
-/* video */
 .video-frame { aspect-ratio: 16 / 9; background: #000; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(28, 42, 57, 0.12); }
 .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 .video-link { color: var(--muted); font-size: 0.95rem; margin: 0.9rem 0 0; }
 .demo-slot { max-width: 900px; }
 .video-ph { aspect-ratio: auto; height: 100%; border-radius: 0; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; }
 
-/* paper */
 .paper-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; align-items: start; }
 .doc-frame { aspect-ratio: 8.5 / 11; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .doc-frame object, .doc-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -432,16 +409,12 @@ figure figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; 
 .btn.ghost { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
 .btn.ghost:hover { background: var(--soft); }
 
-/* citations + references */
 .cite { font-size: 0.8em; text-decoration: none; vertical-align: super; line-height: 0; }
 .cite:hover { text-decoration: underline; }
 .refs { margin: 0; padding-left: 1.75rem; max-width: 80ch; font-size: 0.95rem; }
 .refs li { margin-bottom: 0.9rem; padding: 0.2rem 0.4rem; overflow-wrap: anywhere; border-radius: 6px; transition: background 0.6s; }
 .refs li.hl { background: var(--soft); }
 
-
-
-/* spectrum illustration */
 .spectrum { margin: 0; max-width: 640px; }
 .spectrum svg { width: 100%; height: auto; overflow: visible; }
 .spectrum figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
@@ -481,8 +454,6 @@ section.block h2 { font-weight: 500; }
   .page.current { animation: none; } html { scroll-behavior: auto; }
 }
 
-
-/* ---------- design page: accordion lists, plain figures, safety rows ---------- */
 .split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 5vw; align-items: start; }
 .split h2 { margin-bottom: 1.5rem; }
 .side-lead { font-size: 1.2rem; color: var(--ink); max-width: 34ch; margin: 0; }
@@ -509,7 +480,7 @@ section.block h2 { font-weight: 500; }
 .plain-fig figcaption { font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.03em; color: var(--muted); margin-top: 0.8rem; }
 .photo-pair { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: start; }
 .photo-pair img { aspect-ratio: 4 / 3; object-fit: cover; }
-.photo-pair img.no-crop { aspect-ratio: auto; object-fit: initial; }   /* board photo shown in full */
+.photo-pair img.no-crop { aspect-ratio: auto; object-fit: initial; }
 .elec-diagram { aspect-ratio: 4 / 3; background: var(--card); border: 1px solid var(--line); border-radius: 14px; display: grid; place-items: center; padding: 0.5rem; }
 .elec-diagram svg { width: 100%; height: 100%; }
 .safety { border-top: 1.5px solid var(--ink); }
@@ -522,7 +493,6 @@ section.block h2 { font-weight: 500; }
   .chev { width: 52px; height: 52px; }
 }
 
-/* ---------- aims: title + summary on the left, targets on the right ---------- */
 .aims { border-top: 1.5px solid var(--ink); }
 .aim { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; padding: 2.2rem 0; border-bottom: 1.5px solid var(--ink); align-items: start; }
 .aim h3 { margin: 0 0 0.5rem; font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 2.8vw, 2.6rem); line-height: 1.1; color: var(--ink); }
@@ -533,7 +503,7 @@ section.block h2 { font-weight: 500; }
 .aim li::before { content: ""; position: absolute; left: 0.1rem; top: 1.05rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--ink); }
 @media (max-width: 900px) { .aim { grid-template-columns: 1fr; gap: 1rem; } }
 .band .pipeline .stage { background: rgba(255, 255, 255, 0.7); }
-/* system overview diagram (home page) */
+
 .flow { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 0.5rem 0 1rem; }
 .flow .stage { flex: 1 1 0; min-width: 150px; display: flex; flex-direction: column; justify-content: center; text-align: center;
   background: rgba(255, 255, 255, 0.75); border: 1.5px solid var(--ink); border-radius: 14px; padding: 1.1rem 0.9rem; font-size: 0.98rem; line-height: 1.4; color: var(--ink); }
@@ -554,7 +524,6 @@ section.block h2 { font-weight: 500; }
 
 @media (max-width: 900px) { .aim { grid-template-columns: 1fr; gap: 1rem; } }
 
-/* ---------- references list ---------- */
 .refs-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
 .ref { display: grid; grid-template-columns: 5rem 1fr; gap: 2rem; align-items: center; padding: 1.8rem 0; border-bottom: 1.5px solid var(--ink); transition: background 0.6s; }
 .ref.hl { background: var(--sky); }
@@ -563,9 +532,9 @@ section.block h2 { font-weight: 500; }
 .ref-meta { margin: 0; font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.02em; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
 .ref-meta a { color: var(--muted); }
 @media (max-width: 900px) { .ref { grid-template-columns: 3rem 1fr; } }
-/* ---------- results page ---------- */
+
 .samples { border-top: 1.5px solid var(--ink); }
-.samples .s-row strong { font-size: clamp(1.5rem, 2.3vw, 2rem); }   /* a bit smaller than the section title */
+.samples .s-row strong { font-size: clamp(1.5rem, 2.3vw, 2rem); }
 .cite-inline { white-space: nowrap; }
 .test-tag { margin-bottom: 0.6rem; }
 .comp-list { list-style: none; margin: 1.8rem 0 0; padding: 0; border-top: 1.5px solid var(--ink); max-width: 34rem; }
@@ -640,7 +609,7 @@ section.block h2 { font-weight: 500; }
     </section>
 
     <section class="band sky" id="scope">
-      
+
       <div class="band-grid">
         <h2 class="big">Scope</h2>
         <div>
@@ -650,7 +619,7 @@ section.block h2 { font-weight: 500; }
     </section>
 
     <section class="band peach" id="justification">
-      
+
       <div class="band-grid">
         <h2 class="big">Justification</h2>
         <div>
@@ -665,20 +634,20 @@ section.block h2 { font-weight: 500; }
     </section>
 
     <section class="band cream" id="description">
-      
+
       <div class="band-grid">
         <h2 class="big">Project Description</h2>
         <div>
           <div class="prose">
         <p>Our system uses the FPGA on a PYNQ-Z2 board to generate sine waves at 20 or more frequencies between 1 kHz and 100 kHz. A 12-bit DAC turns each wave into a small AC signal, and a front-end circuit limits the current before it reaches the test subject. Four electrodes are placed on the test subject: the outer two inject the current and the inner two measure the resulting voltage.</p>
-        <p>The response is digitized and captured by the FPGA. The ARM processor on the same board fits each signal to a sine and cosine to find how large it is and how far it is shifted in time, turns those numbers into a complex impedance at each frequency, and fits the Cole-Cole tissue model. The resulting spectrum and four fitted parameters are plotted in a Jupyter notebook on the board after every sweep.</p>
+        <p>The response is digitized and captured by the FPGA. The ARM processor on the same board fits each signal to a sine and cosine to find how large it is and how far it is shifted in time, turns those numbers into a complex impedance at each frequency, and fits the Cole&ndash;Cole tissue model. The resulting spectrum and four fitted parameters are plotted in a Jupyter notebook on the board after every sweep.</p>
       </div>
         </div>
       </div>
       <div class="wide">
         <div class="flow" role="list" aria-label="System overview">
           <div class="stage" role="listitem"><b>ARM (Python)</b>Sets frequencies</div>
-          <div class="link" aria-hidden="true"><span>AXI4 <br>Stream</span><i></i></div>
+          <div class="link" aria-hidden="true"><span>AXI4 <br>Lite</span><i></i></div>
           <div class="stage" role="listitem"><b>FPGA</b>Generates sine wave (DDS)</div>
           <div class="link" aria-hidden="true"><span>DAC</span><i></i></div>
           <div class="stage" role="listitem"><b>Electrodes</b>Current injected, voltage measured</div>
@@ -691,7 +660,7 @@ section.block h2 { font-weight: 500; }
     </section>
 
     <section class="band sky" id="aims">
-      
+
       <div class="band-grid stacked">
         <h2 class="big">Aims</h2>
         <div>
@@ -705,8 +674,8 @@ section.block h2 { font-weight: 500; }
             <ul><li>At least 20 frequencies from 1 kHz to 100 kHz</li><li>Each frequency within 1% of its desired value</li></ul>
           </div>
           <div class="aim">
-            <div><h3>Impedance analysis</h3><p>The ARM computes impedance, fits Cole-Cole parameters, and plots the results.</p></div>
-            <ul><li>Magnitude within 5% and phase within 3&deg; of the values expected from the mock skin load&rsquo;s components</li><li>Mock skin load Cole-Cole parameters within 10% of expected values</li></ul>
+            <div><h3>Impedance analysis</h3><p>The ARM computes impedance, fits Cole&ndash;Cole parameters, and plots the results.</p></div>
+            <ul><li>Magnitude within 5% and phase within 3&deg; of the values expected from the mock skin load&rsquo;s components</li><li>Mock skin load Cole&ndash;Cole parameters within 10% of expected values</li></ul>
           </div>
           <div class="aim">
             <div><h3>Tissue measurements</h3><p>Measurements of a test subject are evaluated for repeatability and speed.</p></div>
@@ -753,18 +722,16 @@ section.block h2 { font-weight: 500; }
       <div class="wide">
         <div class="fig-grid">
           <figure class="plain-fig"><img src="images/setup.png" alt="The complete measurement setup: PYNQ-Z2 board, breadboard front end, and four electrodes on a banana" data-ph="Add: images/setup.png" loading="lazy" onerror="ph(this)"><figcaption>The complete measurement setup</figcaption></figure>
-          <figure class="plain-fig"><img src="images/dashboard1.png" alt="Jupyter dashboard for the bruised banana after five sweeps, showing impedance magnitude, phase, the Cole-Cole plot with its fit, and the fitted parameters" data-ph="Add: images/dashboard1.png" loading="lazy" onerror="ph(this)"><figcaption>The Jupyter dashboard for the bruised banana</figcaption></figure>
+          <figure class="plain-fig"><img src="images/dashboard1.png" alt="Jupyter dashboard for the bruised banana after five sweeps, showing impedance magnitude, phase, the Cole&ndash;Cole plot with its fit, and the fitted parameters" data-ph="Add: images/dashboard1.png" loading="lazy" onerror="ph(this)"><figcaption>The Jupyter dashboard for the bruised banana</figcaption></figure>
         </div>
       </div>
     </section>
   </article>
 
-
   <article class="page" data-page="design" data-title="Design">
     <header class="page-head band peach">
-      
+
       <h1 class="big">Design</h1>
-      <p class="intro"></p>
     </header>
 
     <section class="block split">
@@ -876,7 +843,7 @@ section.block h2 { font-weight: 500; }
 
     <section class="block split">
       <div>
-        <h2>Software and FPGA </h2>
+        <h2>Software and FPGA</h2>
         <p class="side-lead">The FPGA generates the sine wave and captures the response. The ARM computes the impedance and plots the results.</p>
       </div>
       <div class="acc">
@@ -892,14 +859,14 @@ section.block h2 { font-weight: 500; }
             <span><span class="acc-name">ARM processing</span></span>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="acc-body"><div><p>Written in Python. Fits each captured channel to a sine and cosine at the excitation frequency to get its in-phase and quadrature parts, computes the complex impedance, and fits the Cole-Cole model to the full spectrum.</p></div></div>
+          <div class="acc-body"><div><p>Written in Python. Fits each captured channel to a sine and cosine at the excitation frequency to get its in-phase and quadrature parts, computes the complex impedance, and fits the Cole&ndash;Cole model to the full spectrum.</p></div></div>
         </div>
         <div class="acc-row">
           <button class="acc-head" aria-expanded="false">
             <span><span class="acc-name">Jupyter dashboard</span></span>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
-          <div class="acc-body"><div><p>Built with matplotlib and runs in a notebook on the board. After each sweep it shows the waveforms, the impedance spectrum, and the Cole-Cole fit, and saves the results so measurements can be compared later.</p></div></div>
+          <div class="acc-body"><div><p>Built with matplotlib and runs in a notebook on the board. After each sweep it shows the waveforms, the impedance spectrum, and the Cole&ndash;Cole fit, and saves the results so measurements can be compared later.</p></div></div>
         </div>
       </div>
     </section>
@@ -919,7 +886,7 @@ section.block h2 { font-weight: 500; }
 
   <article class="page results-page" data-page="results" data-title="Results">
     <header class="page-head band sky">
-      
+
       <h1 class="big">Results</h1>
       <p class="intro">We first checked the system on a mock skin circuit with known values, then used it to compare a banana before and after bruising. The prototype met each design goal.</p>
     </header>
@@ -947,7 +914,6 @@ section.block h2 { font-weight: 500; }
         <p class="tag test-tag">Test 1</p>
         <h2>Mock skin circuit</h2>
         <p class="side-lead">A resistor in series with a resistor and capacitor in parallel, a common simple model of skin <a class="cite" href="#/references?r=7" aria-label="Reference 7">[7]</a>. Since we know its exact values, it shows how accurate the system is.</p>
-        <!-- Fill in your part values (numbers only). The expected values below are calculated from these. -->
         <ul class="comp-list">
           <li><span>R<sub>s</sub> &middot; series</span><b><i data-comp="rs">100</i> &Omega;</b></li>
           <li><span>R<sub>p</sub> &middot; parallel</span><b><i data-comp="rp">1,000</i> &Omega;</b></li>
@@ -955,13 +921,12 @@ section.block h2 { font-weight: 500; }
         </ul>
       </div>
       <div>
-        <figure class="plain-fig chart-fig"><div class="chart" id="chart-mock" role="img" aria-label="Mock skin circuit: measured impedance points closely follow the expected Cole-Cole semicircle"></div>
+        <figure class="plain-fig chart-fig"><div class="chart" id="chart-mock" role="img" aria-label="Mock skin circuit: measured impedance points closely follow the expected Cole&ndash;Cole semicircle"></div>
           <figcaption>Measured impedance (mean of 5 sweeps) follows the expected Cole&ndash;Cole curve</figcaption></figure>
       </div>
     </section>
     <section class="block">
       <h3 class="sub-h">Expected vs. measured</h3>
-      <!-- Replace &mdash; in the Measured column with your numbers. Expected and Error fill in automatically. -->
       <div class="table-wrap">
         <table class="data" id="mock-table">
           <thead><tr><th>Value</th><th>Expected</th><th>Measured</th><th>Error</th></tr></thead>
@@ -982,7 +947,6 @@ section.block h2 { font-weight: 500; }
               <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
             </button>
             <div class="acc-body"><div>
-              <!-- Measured values: mean of 5 sweeps (poster Fig. 1). Expected values and errors are computed from the part values. -->
               <div class="table-wrap"><table class="data sweep" id="mock-sweep">
                 <thead><tr><th>Frequency</th><th>Expected |Z| (&Omega;)</th><th>Measured |Z| (&Omega;)</th><th>Error</th><th>Expected phase</th><th>Measured phase</th><th>Phase error</th></tr></thead>
                 <tbody>
@@ -1020,18 +984,17 @@ section.block h2 { font-weight: 500; }
         <p class="side-lead">By using a banana, we could compare healthy and damaged tissue on the same sample with the electrodes in the same place.</p>
       </div>
       <div class="prose">
-        <p>Similarly to skin, banana tissue is made of cells whose membranes separate conductive fluid inside and outside the cell. This structure is what makes tissue impedance change with frequency, and it&rsquo;s what the Cole&ndash;Cole model describes <a class="cite" href="#/references?r=8" aria-label="Reference 8">[8]</a>.</p>
+        <p>Like skin, banana tissue is made of cells whose membranes separate conductive fluid inside and outside the cell. This structure is what makes tissue impedance change with frequency, and it&rsquo;s what the Cole&ndash;Cole model describes <a class="cite" href="#/references?r=8" aria-label="Reference 8">[8]</a>.</p>
         <p>As tissue damage increases, bananas tend to exhibit a decrease in impedance and an increase in phase angle <a class="cite" href="#/references?r=9" aria-label="Reference 9">[9]</a>. In skin, changes from disease also change its impedance, which is how impedance measurements can help tell melanoma apart from benign moles <a class="cite" href="#/references?r=10" aria-label="Reference 10">[10]</a>.</p>
       </div>
     </section>
     <section class="block">
       <div class="fig-grid">
-        <figure class="plain-fig"><img src="images/banana_colecole.png" alt="Healthy and bruised banana Cole-Cole curves on the same axes" data-ph="Add: banana_colecole.png" loading="lazy" onerror="ph(this)"><figcaption>Cole&ndash;Cole curves: the bruised banana&rsquo;s arc is much smaller</figcaption></figure>
+        <figure class="plain-fig"><img src="images/banana_colecole.png" alt="Healthy and bruised banana Cole&ndash;Cole curves on the same axes" data-ph="Add: banana_colecole.png" loading="lazy" onerror="ph(this)"><figcaption>Cole&ndash;Cole curves: the bruised banana&rsquo;s arc is much smaller</figcaption></figure>
         <figure class="plain-fig chart-fig"><div class="chart" id="chart-banana" role="img" aria-label="Impedance magnitude versus frequency for healthy and bruised banana; the bruised banana is far lower at low frequencies"></div>
           <figcaption>|Z| across the sweep (the spread over 5 sweeps is smaller than the markers)</figcaption></figure>
       </div>
       <h3 class="sub-h">Healthy vs. bruised</h3>
-      <!-- Cole–Cole values: mean of 5 sweeps (poster table). |Z| values from the sweep (poster Fig. 2). Difference is computed automatically. -->
       <div class="table-wrap">
         <table class="data" id="banana-table">
           <thead><tr><th>Value</th><th>Healthy</th><th>Bruised</th><th>Change</th></tr></thead>
@@ -1088,7 +1051,7 @@ section.block h2 { font-weight: 500; }
         <h2>Preliminary skin testing</h2>
       </div>
       <div class="prose">
-        <p>We conducted preliminary measurements on scar tissue, comparing a scar to the corresponding site on the opposite limb. However, differences between the two sites were less distinct than in the banana, likely because the comparison involved separate anatomical sites and electrode contact. Therefore, we focused our analysis on the banana, which allowed for a controlled before-and-after comparison on the same sample.</p>
+        <p>We conducted preliminary measurements on scar tissue, comparing a scar to the corresponding site on the opposite limb. However, differences between the two sites were less distinct than in the banana, likely because of differences between the two anatomical sites and in electrode contact. Therefore, we focused our analysis on the banana, which allowed for a controlled before-and-after comparison on the same sample.</p>
       </div>
     </section>
 
@@ -1201,7 +1164,7 @@ section.block h2 { font-weight: 500; }
 
   <article class="page" data-page="timeline" data-title="Timeline">
     <header class="page-head band peach">
-      
+
       <h1 class="big">Timeline</h1>
       <p class="intro">Our GitHub project roadmap, from proposal to final report</p>
     </header>
@@ -1270,7 +1233,7 @@ section.block h2 { font-weight: 500; }
 
   <article class="page" data-page="references" data-title="References">
     <header class="page-head band sky">
-      
+
       <h1 class="big">References</h1>
     </header>
     <section class="block">
@@ -1383,11 +1346,6 @@ section.block h2 { font-weight: 500; }
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* ---------- hero: live biosignal traces ----------
-     Horizontal traces scroll like a patient monitor. Most are frequency sweeps
-     (the wave gets faster left to right, like our 1-100 kHz sweep); two are ECG-style.
-     Moving the cursor near a trace raises its amplitude; clicking sends a pulse that
-     makes every trace spike as it passes. */
   function createSignals(host, cv) {
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, t = 0, running = false, traces = [];
@@ -1402,7 +1360,6 @@ section.block h2 { font-weight: 500; }
       }
     }
 
-    // ECG-like beat shape, u in [0,1)
     function beat(u) {
       const g = (c, w, a) => a * Math.exp(-((u - c) * (u - c)) / (2 * w * w));
       return g(0.18, 0.025, 0.18) - g(0.36, 0.008, 0.25) + g(0.4, 0.01, 1.6) - g(0.44, 0.01, 0.45) + g(0.66, 0.04, 0.35);
@@ -1415,7 +1372,6 @@ section.block h2 { font-weight: 500; }
       for (let k = pulses.length - 1; k >= 0; k--) { const p = pulses[k]; p.r += 2; p.life *= 0.993; if (p.life < 0.03) pulses.splice(k, 1); }
 
       ctx.clearRect(0, 0, W, H);
-      // faint monitor grid
       ctx.globalAlpha = 0.06; ctx.strokeStyle = '#9DB4CE'; ctx.lineWidth = 1; ctx.beginPath();
       for (let x = 0; x < W; x += 48) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
       for (let y = 0; y < H; y += 48) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
@@ -1425,10 +1381,8 @@ section.block h2 { font-weight: 500; }
       for (const tr of traces) {
         ctx.beginPath();
         for (let x = 0; x <= W; x += step) {
-          // cursor proximity boost
           const dx = x - mouse.x, dy = tr.y - mouse.y;
           let boost = 1 + 2.2 * mouse.a * Math.exp(-(dx * dx + dy * dy) / 26000);
-          // click pulses
           let spike = 0;
           for (const p of pulses) {
             const d = Math.hypot(x - p.x, tr.y - p.y) - p.r;
@@ -1446,7 +1400,7 @@ section.block h2 { font-weight: 500; }
           x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
         }
         ctx.lineWidth = tr.ecg ? 1.6 : 1.3;
-        ctx.strokeStyle = '#9DB4CE';                       // one muted blue for every trace
+        ctx.strokeStyle = '#9DB4CE';
         ctx.globalAlpha = tr.ecg ? 0.6 : (tr.i % 3 === 0 ? 0.5 : 0.32);
         ctx.stroke();
       }
@@ -1471,7 +1425,6 @@ section.block h2 { font-weight: 500; }
     };
   }
 
-  /* ---------- hero signals ---------- */
   const hero = document.querySelector('.hero');
   const sig = createSignals(hero, document.getElementById('signals'));
   hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); sig.pointer(e.clientX - r.left, e.clientY - r.top); });
@@ -1479,7 +1432,6 @@ section.block h2 { font-weight: 500; }
   hero.addEventListener('click', e => { const r = hero.getBoundingClientRect(); sig.pulse(e.clientX - r.left, e.clientY - r.top); });
   window.addEventListener('resize', sig.resize);
 
-  /* logo outline is light while the dark hero is behind it */
   let heroInView = true;
   const setDark = () => {
     const home = document.querySelector('.page.current')?.dataset.page === 'home';
@@ -1487,7 +1439,6 @@ section.block h2 { font-weight: 500; }
   };
   new IntersectionObserver(([en]) => { heroInView = en.intersectionRatio > 0.12; setDark(); }, { threshold: [0, 0.12, 0.5] }).observe(hero);
 
-  /* ---------- page router (#/page) ---------- */
   const pages = [...document.querySelectorAll('.page')];
   const order = pages.map(p => p.dataset.page);
   function route() {
@@ -1519,24 +1470,20 @@ section.block h2 { font-weight: 500; }
     else if (document.querySelector('.page.current')?.dataset.page === 'home') sig.start();
   });
 
-  /* ---------- back-to-top button ---------- */
   const toTop = document.querySelector('.to-top');
   toTop.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
   window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 700), { passive: true });
 
-  /* ---------- menu ---------- */
   const menuBtn = document.querySelector('.menu');
   function openMenu() { document.body.classList.add('menu-open'); menuBtn.setAttribute('aria-expanded', 'true'); }
   function closeMenu() { document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); }
   menuBtn.addEventListener('click', () => document.body.classList.contains('menu-open') ? closeMenu() : openMenu());
   document.querySelector('.scrim').addEventListener('click', closeMenu);
-  // a section shortcut clicked twice in a row doesn't change the hash, so route by hand
   document.querySelectorAll('.drawer ul.sub a').forEach(a => a.addEventListener('click', e => {
     if (location.hash === a.getAttribute('href')) { e.preventDefault(); route(); }
   }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-  /* menu lines turn into sine waves on hover */
   (() => {
     const paths = [...menuBtn.querySelectorAll('path')];
     let amp = 0, ampT = 0, phase = 0, raf = 0;
@@ -1557,32 +1504,24 @@ section.block h2 { font-weight: 500; }
     draw();
   })();
 
-  /* ---------- logo: outline board -> real PYNQ-Z2 on hover ---------- */
   (() => {
     const logo = document.querySelector('.logo');
     let s = '';
-    // drawn in the photo's own coordinates (836 x 544)
     const RED = '#D9263B', SILK = '#F4F1EA', BLK = '#141414', MET = '#C9CDD2', METD = '#8F969E', GOLD = '#D4AF37';
     const r = (x, y, w, h, f, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${extra}/>`;
-    // PCB
     s += r(20, 18, 796, 508, RED, 'rx="14"');
-    // gold mounting holes
     [[72, 45], [795, 45], [72, 490], [793, 486]].forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="17" fill="${GOLD}"/><circle cx="${x}" cy="${y}" r="9" fill="#2B1A0E"/>`);
-    // top edge: audio jack, USB-A, HDMI
     s += r(112, 22, 42, 92, BLK, 'rx="4"');
     s += r(242, 24, 80, 80, MET, `rx="3" stroke="${METD}" stroke-width="3"`) + r(256, 38, 52, 26, '#E8EBEE');
     s += r(350, 24, 88, 70, MET, `rx="3" stroke="${METD}" stroke-width="3"`) + r(364, 40, 60, 22, '#55595E', 'rx="4"');
-    // Raspberry Pi 2x20 header
     s += r(474, 32, 296, 40, BLK, 'rx="3"');
     for (let k = 0; k < 20; k++) for (let j = 0; j < 2; j++) s += r(482 + k * 14.5, 40 + j * 16, 7, 7, GOLD);
-    // left edge: line-in jack, Ethernet, micro USB, power switch, DC jack
     s += r(18, 112, 88, 58, BLK, 'rx="5"');
     s += r(36, 186, 130, 96, MET, `rx="4" stroke="${METD}" stroke-width="3"`);
     for (let k = 0; k < 5; k++) s += r(46, 196 + k * 16, 110, 6, '#B3B9C0');
     s += r(40, 304, 44, 34, MET, 'rx="5"');
     s += r(54, 368, 70, 36, '#2E2E2E', 'rx="4"') + r(64, 376, 24, 20, MET);
     s += r(48, 412, 76, 58, MET, `rx="4" stroke="${METD}" stroke-width="3"`);
-    // right edge: HDMI, JTAG, two Pmods (pins blink)
     s += r(752, 88, 66, 84, MET, `rx="3" stroke="${METD}" stroke-width="3"`) + r(766, 104, 26, 52, '#55595E', 'rx="4"');
     s += r(748, 184, 58, 44, BLK, 'rx="3"');
     [236, 366].forEach(y => {
@@ -1590,25 +1529,19 @@ section.block h2 { font-weight: 500; }
       for (let k = 0; k < 6; k++) for (let j = 0; j < 2; j++)
         s += `<rect class="pin" x="${752 + j * 16}" y="${y + 10 + k * 13}" width="8" height="8" style="animation-delay:${(Math.random() * 0.9).toFixed(2)}s"/>`;
     });
-    // Arduino / ChipKit headers
     s += r(430, 120, 280, 26, BLK, 'rx="3"') + r(486, 404, 116, 24, BLK, 'rx="3"') + r(612, 404, 106, 24, BLK, 'rx="3"');
     for (let k = 0; k < 18; k++) s += r(438 + k * 15.5, 129, 6, 6, GOLD);
     for (let k = 0; k < 15; k++) s += r(494 + k * 15, 412, 6, 6, GOLD);
-    // Zynq with heatsink, DDR, other chips
     s += `<text x="296" y="196" font-family="Arial, sans-serif" font-size="20" font-style="italic" font-weight="700" fill="${BLK}">Zynq 7020</text>`;
     s += r(292, 204, 120, 112, BLK, 'rx="3"');
     for (let k = 0; k < 13; k++) s += r(300 + k * 8.6, 210, 4, 100, '#2F2F2F');
     s += r(494, 224, 56, 80, BLK, 'rx="2"');
     s += r(160, 330, 56, 54, BLK, 'rx="2"') + r(372, 404, 46, 46, BLK, 'rx="2"') + r(156, 134, 30, 30, BLK);
-    // inductors
     [[322, 384], [322, 428], [442, 368], [442, 406]].forEach(([x, y]) => s += r(x, y, 32, 30, '#3A3A3A', 'rx="6"'));
-    // slide switches + push buttons + LEDs
     [228, 270].forEach(x => s += r(x, 436, 34, 70, BLK, 'rx="3"') + r(x + 9, 452, 16, 22, MET));
     [338, 396, 560, 618, 676, 734].forEach(x => s += r(x - 16, 476, 32, 32, MET, 'rx="3"') + `<circle cx="${x}" cy="492" r="9" fill="${BLK}"/>`);
     [560, 618, 676, 734].forEach((x, k) => s += `<rect class="led" x="${x - 8}" y="452" width="16" height="10" rx="2" fill="#4ADE80" style="animation-delay:${(k * 0.27).toFixed(2)}s"/>`);
-    // SD card slot
     s += r(456, 506, 76, 20, '#2E2E2E');
-    // silkscreen
     s += `<text x="580" y="196" font-family="Arial, sans-serif" font-size="30" fill="${BLK}">PYNQ-Z2</text>`;
     s += `<text x="584" y="356" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="${BLK}">XILINX</text>`;
     s += `<circle cx="608" cy="300" r="30" fill="#F7E64B"/>`;
@@ -1616,7 +1549,6 @@ section.block h2 { font-weight: 500; }
     logo.querySelector('.color').innerHTML = s;
   })();
 
-  /* ---------- scroll reveal, re-run on every page change ---------- */
   const io = ('IntersectionObserver' in window && !reduceMotion)
     ? new IntersectionObserver(entries => entries.forEach(en => {
         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
@@ -1628,14 +1560,12 @@ section.block h2 { font-weight: 500; }
     els.forEach(el => { if (!el.classList.contains('in')) { if (!el.classList.contains('spectrum')) el.classList.add('reveal'); io.observe(el); } });
   }
 
-  /* ---------- design page accordions ---------- */
   document.querySelectorAll('.acc-head').forEach(btn => btn.addEventListener('click', () => {
     const row = btn.closest('.acc-row'), open = !row.classList.contains('open');
     row.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open);
   }));
 
-  /* ---------- team accordion ---------- */
   document.querySelectorAll('.person-head').forEach(btn => btn.addEventListener('click', () => {
     const row = btn.closest('.person-row'), open = !row.classList.contains('open');
     row.classList.toggle('open', open);
@@ -1649,15 +1579,13 @@ section.block h2 { font-weight: 500; }
     if (!row.classList.contains('open')) row.querySelector('.person-head').click();
   }));
 
-  /* ---------- timeline roadmap (from the GitHub project) ---------- */
   (() => {
     const root = document.getElementById('roadmap');
     if (!root) return;
-    const START = new Date(2026, 7, 28), DAYS = 107;           // Aug 28 - Dec 13, 2026
+    const START = new Date(2026, 7, 28), DAYS = 107;
     const idx = (m, d) => Math.round((new Date(2026, m - 1, d) - START) / 864e5);
     const pct = i => (i / DAYS * 100).toFixed(3) + '%';
     const fmt = (m, d) => new Date(2026, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    // [title, issue, start [m,d], end [m,d] | null (one day) | 'ongoing', closed?]
     const groups = [
       ['Proposal & planning', [
         ['Project start', null, [8, 28], null, 1],
@@ -1695,7 +1623,6 @@ section.block h2 { font-weight: 500; }
         ['Final webpage', 25, [11, 11], [12, 11], 1],
         ['Final written report', 28, [11, 11], [12, 11], 1]]]
     ];
-    // progress reports: each bar runs the week leading up to its Friday due date
     const reports = [[1, null, [8, 28], [8, 28], 1], [2, null, [8, 29], [9, 4], 1], [3, null, [9, 5], [9, 11], 1], [4, null, [9, 12], [9, 18], 1],
       [5, 8, [9, 19], [9, 25], 1], [6, 9, [9, 26], [10, 2], 1], [7, 10, [10, 3], [10, 9], 1], [8, 11, [10, 10], [10, 16], 1],
       [9, 19, [10, 17], [10, 23], 1], [10, 20, [10, 24], [10, 30], 1], [11, 21, [10, 31], [11, 6], 1], [12, 22, [11, 7], [11, 13], 1], [13, 23, [11, 14], [11, 20], 1], [14, 24, [11, 21], [11, 30], 1]];
@@ -1746,8 +1673,6 @@ section.block h2 { font-weight: 500; }
     root.addEventListener('pointerout', e => { if (e.target.closest('.rm-bar')) tip.classList.remove('show'); });
   })();
 
-  /* ---------- results: expected values, errors and differences ----------
-     Type plain numbers into the HTML (e.g. 1520 or 1,520). Cells showing a dash are skipped. */
   (() => {
     const num = el => el ? parseFloat(el.textContent.replace(/\u2212/g, '-').replace(/[^0-9.eE+-]/g, '')) : NaN;
     const show = v => Number.isFinite(v) ? Number(v.toPrecision(4)).toLocaleString('en-US') : '—';
@@ -1781,11 +1706,10 @@ section.block h2 { font-weight: 500; }
     });
   })();
 
-  /* ---------- results charts (data from the poster figures, mean of 5 sweeps) ---------- */
   (() => {
     const F = [1000.0, 1274.3, 1623.8, 2069.1, 2636.7, 3359.8, 4281.3, 5455.6, 6951.9, 8858.7, 11288.4, 14384.5, 18329.8, 23357.2, 29763.5, 37926.9, 48329.3, 61584.8, 78476.0, 100000.0];
-    const MOCK = [[827.5, 443.4], [722.1, 482.3], [604.5, 497.1], [486.4, 483.6], [380.5, 445.4], [294.6, 391.7], [230.8, 332.0], [185.8, 274.2], [155.5, 222.5], [135.8, 178.2], [123.3, 141.7], [115.2, 112.0], [110.1, 88.1], [106.9, 69.1], [104.9, 53.8], [103.6, 41.7], [102.7, 31.9], [102.0, 24.1], [101.6, 17.7], [101.2, 12.4]];          // [Re Z, -Im Z] in ohms
-    const HEALTHY = [3945.02, 3623.85, 3287.32, 2954.6, 2637.22, 2344.03, 2079.71, 1845.08, 1637.71, 1454.06, 1290.87, 1143.55, 1009.65, 887.14, 774.69, 671.71, 577.89, 492.56, 415.11, 351.12], BRUISED = [440.17, 440.08, 439.91, 439.27, 437.38, 433.74, 427.56, 418.51, 406.54, 391.92, 375.24, 357.1, 338.1, 318.8, 299.38, 279.82, 260.06, 239.59, 218.28, 193.82];   // |Z| in ohms at each F
+    const MOCK = [[827.5, 443.4], [722.1, 482.3], [604.5, 497.1], [486.4, 483.6], [380.5, 445.4], [294.6, 391.7], [230.8, 332.0], [185.8, 274.2], [155.5, 222.5], [135.8, 178.2], [123.3, 141.7], [115.2, 112.0], [110.1, 88.1], [106.9, 69.1], [104.9, 53.8], [103.6, 41.7], [102.7, 31.9], [102.0, 24.1], [101.6, 17.7], [101.2, 12.4]];
+    const HEALTHY = [3945.02, 3623.85, 3287.32, 2954.6, 2637.22, 2344.03, 2079.71, 1845.08, 1637.71, 1454.06, 1290.87, 1143.55, 1009.65, 887.14, 774.69, 671.71, 577.89, 492.56, 415.11, 351.12], BRUISED = [440.17, 440.08, 439.91, 439.27, 437.38, 433.74, 427.56, 418.51, 406.54, 391.92, 375.24, 357.1, 338.1, 318.8, 299.38, 279.82, 260.06, 239.59, 218.28, 193.82];
     const NS = 'http://www.w3.org/2000/svg';
     function chart(id, o) {
       const el = document.getElementById(id); if (!el) return;
@@ -1809,7 +1733,6 @@ section.block h2 { font-weight: 500; }
       });
       el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" font-family="IBM Plex Mono, Menlo, monospace" font-size="13" fill="#6B7785"><style>.lab{font-family:'DM Sans',sans-serif;font-size:15px;fill:#1C2A39}.leg{font-family:'DM Sans',sans-serif;font-size:14px;fill:#1C2A39}</style>${g}</svg>`;
     }
-    // expected curve for the mock circuit: 100 ohm + (1 k ohm || 100 nF)
     const exp = [];
     for (let i = 0; i <= 120; i++) { const f = 10 ** (2.5 + i * 3 / 120), w = 2 * Math.PI * f, a = w * 1000 * 100e-9, dd = 1 + a * a;
       exp.push([100 + 1000 / dd, 1000 * a / dd]); }
